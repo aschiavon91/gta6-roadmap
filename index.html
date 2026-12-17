@@ -246,6 +246,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btnSpoilerMode" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-pink-400/40 bg-pink-500/10 px-3.5 py-2.5 text-xs font-semibold text-pink-200 transition hover:border-pink-300 hover:bg-pink-500/20">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span id="uiBtnSpoiler">Modo sem spoiler</span>
+          </button>
           <button id="btnExport" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-3.5 py-2.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span id="uiBtnExport">Exportar Save</span>
@@ -273,7 +277,7 @@
   <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
 
     <!-- Stats Dashboard -->
-    <section class="glass-panel glass-panel-pink rounded-2xl p-5 sm:p-6">
+    <section id="statsPanel" class="glass-panel glass-panel-pink rounded-2xl p-5 sm:p-6">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span id="uiProgressLabel" class="font-hud text-xs font-bold uppercase tracking-widest text-pink-400"></span>
@@ -334,7 +338,7 @@
     </section>
 
     <!-- Search & Filter Controls -->
-    <section class="glass-panel mt-5 rounded-2xl p-4 sm:p-5">
+    <section id="filtersPanel" class="glass-panel mt-5 rounded-2xl p-4 sm:p-5">
       <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
         <!-- Search -->
         <div class="relative md:col-span-5">
@@ -380,6 +384,9 @@
         <button id="uiTagPonr" data-tag="PONR" class="tag-pill rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 font-hud text-xs font-bold text-rose-300 transition hover:bg-rose-500/25">[PONTO DE NÃO RETORNO]</button>
       </div>
     </section>
+
+    <!-- Spoiler-Free Mode: one mission at a time -->
+    <div id="spoilerContainer" class="mt-6 hidden"></div>
 
     <!-- Roadmap Container -->
     <div id="roadmapContainer" class="mt-6 space-y-6"></div>
@@ -453,7 +460,7 @@
         emptyDesc: "Tente limpar os filtros ou buscar por outro termo.",
         btnClearFilters: "Limpar Filtros",
         modalTitle: "RESETAR TODO O PROGRESSO?",
-        modalDesc: "Isso irá desmarcar todas as 119 etapas salvas neste navegador. Se quiser guardar seu avanço atual, clique em <strong>Exportar Save</strong> antes.",
+        modalDesc: "Isso irá desmarcar todas as 146 etapas salvas neste navegador. Se quiser guardar seu avanço atual, clique em <strong>Exportar Save</strong> antes.",
         modalCancel: "Cancelar",
         modalConfirm: "Sim, Zerar Tudo",
         toastExported: "Save exportado com sucesso!",
@@ -461,6 +468,16 @@
         toastImportError: "Arquivo de save inválido.",
         toastReset: "Progresso zerado.",
         toastLangChanged: "Idioma alterado para Português (PT-BR)",
+        btnSpoiler: "Modo sem spoiler",
+        btnSpoilerExit: "Ver roteiro completo",
+        spoilerStep: (cur, total) => `Etapa ${cur} de ${total}`,
+        spoilerComplete: "✓ Concluir e avançar",
+        spoilerUncheck: "Desmarcar",
+        spoilerPrev: "◀ Voltar",
+        spoilerNext: "Próxima etapa ▶",
+        spoilerHint: "Uma missão por vez, sem ver o resto do roteiro. O progresso é o mesmo da visualização completa.",
+        spoilerAllDoneTitle: "🏆 Roteiro 100% concluído!",
+        spoilerAllDoneDesc: "Você zerou todas as etapas. Reveja o roteiro completo quando quiser.",
         footerNote: "Progresso salvo automaticamente no navegador (localStorage) • Compatível com GitHub Pages"
       },
       en: {
@@ -496,7 +513,7 @@
         emptyDesc: "Try clearing active filters or searching for another keyword.",
         btnClearFilters: "Clear Filters",
         modalTitle: "RESET ALL PROGRESS?",
-        modalDesc: "This will uncheck all 119 steps saved in this browser. If you want to keep a backup, click <strong>Export Save</strong> first.",
+        modalDesc: "This will uncheck all 146 steps saved in this browser. If you want to keep a backup, click <strong>Export Save</strong> first.",
         modalCancel: "Cancel",
         modalConfirm: "Yes, Reset Everything",
         toastExported: "Save file exported successfully!",
@@ -504,6 +521,16 @@
         toastImportError: "Invalid save file format.",
         toastReset: "All progress cleared.",
         toastLangChanged: "Language switched to English (EN-US)",
+        btnSpoiler: "Spoiler-free mode",
+        btnSpoilerExit: "View full roadmap",
+        spoilerStep: (cur, total) => `Step ${cur} of ${total}`,
+        spoilerComplete: "✓ Complete & next",
+        spoilerUncheck: "Uncheck",
+        spoilerPrev: "◀ Back",
+        spoilerNext: "Next step ▶",
+        spoilerHint: "One mission at a time so nothing gets spoiled. Progress is shared with the full view.",
+        spoilerAllDoneTitle: "🏆 Roadmap 100% complete!",
+        spoilerAllDoneDesc: "You've cleared every step. Review the full roadmap whenever you like.",
         footerNote: "Progress auto-saved in your browser (localStorage) • Ready for GitHub Pages"
       },
       es: {
@@ -539,7 +566,7 @@
         emptyDesc: "Intenta limpiar los filtros o buscar otro término.",
         btnClearFilters: "Limpiar Filtros",
         modalTitle: "¿REINICIAR TODO EL PROGRESO?",
-        modalDesc: "Esto desmarcará los 119 pasos guardados en este navegador. Si deseas conservar una copia, haz clic en <strong>Exportar Guardado</strong> primero.",
+        modalDesc: "Esto desmarcará los 146 pasos guardados en este navegador. Si deseas conservar una copia, haz clic en <strong>Exportar Guardado</strong> primero.",
         modalCancel: "Cancelar",
         modalConfirm: "Sí, Borrar Todo",
         toastExported: "¡Archivo de guardado exportado con éxito!",
@@ -547,6 +574,16 @@
         toastImportError: "Archivo de guardado no válido.",
         toastReset: "Progreso reiniciado.",
         toastLangChanged: "Idioma cambiado a Español (ES)",
+        btnSpoiler: "Modo sin spoilers",
+        btnSpoilerExit: "Ver hoja completa",
+        spoilerStep: (cur, total) => `Etapa ${cur} de ${total}`,
+        spoilerComplete: "✓ Completar y seguir",
+        spoilerUncheck: "Desmarcar",
+        spoilerPrev: "◀ Atrás",
+        spoilerNext: "Siguiente etapa ▶",
+        spoilerHint: "Una misión por vez, sin ver el resto de la hoja. El progreso es el mismo que en la vista completa.",
+        spoilerAllDoneTitle: "🏆 ¡Hoja completada al 100%!",
+        spoilerAllDoneDesc: "Has completado todos los pasos. Revisa la hoja completa cuando quieras.",
         footerNote: "Progreso guardado automáticamente en el navegador (localStorage) • Compatible con GitHub Pages"
       }
     };
@@ -633,62 +670,62 @@
     ];
 
     // =========================================================================
-    // 3. ALL 119 CHRONOLOGICAL ROADMAP ITEMS (TRILINGUAL: EN, PT, ES)
+    // 3. ALL 146 CHRONOLOGICAL ROADMAP ITEMS (TRILINGUAL: EN, PT, ES)
     // =========================================================================
     const ROADMAP_ITEMS = [
-      // ==================== CHAPTER 1 (1 - 33) ====================
+      // ==================== CHAPTER 1 ====================
       {
         id: 1, ch: 1, tags: ["MAIN"],
         en: "Prologue", pt: "Prólogo", es: "Prólogo",
         note: {
-          pt: "Introdução com Lucia em um assalto que dá errado, estabelecendo o contexto da prisão e a parceria com Jason antes do salto temporal.",
-          en: "Opening sequence starring Lucia during a botched robbery, setting up her prison backdrop and partnership with Jason before the time jump.",
-          es: "Secuencia inicial con Lucia durante un atraco que sale mal, estableciendo su paso por prisión y su sociedad con Jason antes del salto temporal."
+          pt: "Jogue como Lucia: fale com a colega de cela Yolanda, siga para a conselheira Stefanie Gates e reviva o assalto à loja Payday Loan no flashback. Evada da polícia pelos telhados; a prisão é inevitável e nada pode ser perdido aqui.",
+          en: "Play as Lucia: talk to cellmate Yolanda, report to counselor Stefanie Gates, then relive the Payday Loan robbery in the flashback. Evade the police over the rooftops — the arrest always happens and nothing here is missable.",
+          es: "Juega como Lucia: habla con tu compañera de celda Yolanda, ve a la consejera Stefanie Gates y revive el atraco a la tienda Payday Loan en el flashback. Escapa de la policía por los tejados; el arresto es inevitable y nada se pierde aquí."
         }
       },
       {
         id: 2, ch: 1, tags: ["MAIN"],
         en: "Gone Fishing", pt: "Fui pescar", es: "De pesca",
         note: {
-          pt: "Primeira missão de Jason nas Leonida Keys; funciona como tutorial de exploração, barco, navegação pelas ilhas e encontro inicial com Cal.",
-          en: "Jason's first mission in the Leonida Keys, serving as an introduction to exploration, boats, island navigation, and meeting Cal.",
-          es: "Primera misión de Jason en los Cayos de Leonida, que sirve como introducción a la exploración, las lanchas, la navegación entre islas y el encuentro con Cal."
+          pt: "Pilote o barco para o Cal, freando a cada um dos 3 pacotes lançados para ele pescá-los. Depois infiltre-se no acampamento dos Kingfishers no pântano para soltar Donnie, pilote o hidroavião de volta à Brian's Marina e entre na casa de Jason em Key Lento (esconderijo liberado).",
+          en: "Pilot the boat for Cal, easing off at each of the 3 dropped packages so he can fish them out. Then sneak into the Kingfishers' swamp camp to free Donnie, fly the seaplane back to Brian's Marina and enter Jason's house in Key Lento (safehouse unlocked).",
+          es: "Pilota la lancha para Cal, frenando en cada uno de los 3 paquetes lanzados para que los pesque. Después infíltrate en el campamento de los Kingfishers en el pantano para liberar a Donnie, pilota el hidroavión de vuelta a Brian's Marina y entra en la casa de Jason en Key Lento (se desbloquea el refugio)."
         }
       },
       {
         id: 3, ch: 1, tags: ["MAIN"],
         en: "Gear Up", pt: "Prepare-se", es: "Equípate",
         note: {
-          pt: "Jason recolhe equipamentos básicos, roupas e suprimentos locais enquanto aprende as mecânicas de inventário, loja e interação com NPCs.",
-          en: "Jason gathers basic gear, clothing, and local supplies while learning inventory, shop, and NPC interaction mechanics.",
-          es: "Jason reúne equipo básico, ropa y suministros locales mientras aprende las mecánicas de inventario, tienda e interacción con NPC."
+          pt: "Pegue o dinheiro do serviço na caixa de correio da casa e compre uma arma longa (escopeta $350 ou rifle tático $450) na Chuck's Tackle & Shot, em Key Lento. Na saída, enfrente os 3 Kingfishers na picape; a arma escolhida não muda nada.",
+          en: "Grab the job cash from the house mailbox and buy one longarm (shotgun $350 or tactical rifle $450) at Chuck's Tackle & Shot in Key Lento. Fight the 3 Kingfishers waiting outside in a truck — the gun choice changes nothing.",
+          es: "Coge el dinero del trabajo en el buzón de la casa y compra un arma larga (escopeta $350 o rifle táctico $450) en Chuck's Tackle & Shot, Key Lento. Enfrenta a los 3 Kingfishers que esperan fuera en una camioneta; el arma elegida no cambia nada."
         }
       },
       {
         id: 4, ch: 1, tags: ["MAIN"],
         en: "Just a Scratch", pt: "Apenas um arranhão", es: "Solo un rasguño",
         note: {
-          pt: "Primeiro confronto físico/combate de Jason, introduzindo as mecânicas de briga, fuga e cuidado com a atenção policial local.",
-          en: "Jason's first major scuffle/combat encounter, introducing brawl/gunplay basics, evasion, and managing local police heat.",
-          es: "Primer enfrentamiento serio de Jason, que introduce las bases del combate, la evasión y el control de la atención policial local."
+          pt: "Leve o Ganado '70 do Jason para o Joey na Coastal Auto Care, em Key Lento. No menu da oficina use Performance → Full Engine → Stock Engine (Restore) e pegue o respray grátis; a missão ensina a consertar e pintar carros.",
+          en: "Take Jason's beat-up '70 Ganado to Joey at Coastal Auto Care in Key Lento. In the mod-shop menu use Performance → Full Engine → Stock Engine (Restore) and take the free respray — the mission teaches car repair and respray.",
+          es: "Lleva el Ganado '70 de Jason con Joey en Coastal Auto Care, Key Lento. En el menú del taller usa Performance → Full Engine → Stock Engine (Restore) y aprovecha el respray gratis; la misión enseña a reparar y pintar coches."
         }
       },
       {
         id: 5, ch: 1, tags: ["MAIN"],
         en: "Lab Fees", pt: "Taxas de laboratório", es: "Tarifas de laboratorio",
         note: {
-          pt: "Cobrança de uma dívida ligada a um esquema local de contrabando/laboratório nas Keys; apresenta o tom dos serviços para Brian e Donnie.",
-          en: "Collecting on a debt tied to a local Keys smuggling/lab operation, establishing the gritty tone of jobs for Brian and Donnie.",
-          es: "Cobro de una deuda vinculada a una operación local de contrabando/laboratorio en los Cayos, marcando el tono de los encargos para Brian y Donnie."
+          pt: "Cobre o aluguel de Brian na Moonstone Boutique: enfrente o atendente (apaziguar, ameaçar ou apontar arma) e receba o código do laboratório 0420. Abra o laboratório dos fundos com 0420, pegue o ácido e entregue no Brian's Lockup (código 7700); $600 chegam depois no caixa de correio.",
+          en: "Collect Brian's rent at Moonstone Boutique: confront the clerk (defuse, threaten or aim a weapon) and get lab code 0420. Open the back-room lab with 0420, grab the acid and drop it at Brian's Lockup (code 7700); $600 arrives later in the mailbox.",
+          es: "Cobra el alquiler de Brian en Moonstone Boutique: enfrenta al dependiente (apaciguar, amenazar o apuntar) y consigue el código 0420. Abre el laboratorio trasero con 0420, recoge el ácido y entrégalo en Brian's Lockup (código 7700); $600 llegan después al buzón."
         }
       },
       {
-        id: 6, ch: 1, tags: ["SIDE"],
-        en: "Fishing with Cal & Kenton's Dives", pt: "Pesca com Cal & Mergulhos do Kenton", es: "Pesca con Cal y Buceos de Kenton",
+        id: 9, ch: 1, tags: ["MAIN"],
+        en: "Unwanted Attention", pt: "Atenção indesejada", es: "Atención no deseada",
         note: {
-          pt: "Atividades de exploração, mergulho de tesouro e farm inicial liberadas no mapa de Leonida Keys.",
-          en: "Exploration, underwater treasure diving, and early cash farming unlocked across Leonida Keys.",
-          es: "Actividades de exploración, buceo de tesoros y obtención temprana de dinero desbloqueadas en Leonida Keys."
+          pt: "Leve o caminhão do Cal até Hamlet e invada o depósito da polícia para roubar o Imponte Phoenix vermelho preso ao reboque. Fuja da perseguição, pinte grátis no Pay 'n' Spray e estacione na garagem do Brian; pegue $150 no quarto dos fundos e troque chapéu/óculos para baixar o reconhecimento.",
+          en: "Take Cal's truck to Hamlet, break into the police impound and steal the red Imponte Phoenix hooked to the tow truck. Shake the cops, respray free at the Pay 'n' Spray and park in Brian's garage; grab $150 in the back room and swap hat/glasses to lower recognition.",
+          es: "Lleva el camión de Cal hasta Hamlet, entra en el depósito policial y roba el Imponte Phoenix rojo enganchado a la grúa. Escapa de la policía, repinta gratis en el Pay 'n' Spray y aparca en el garaje de Brian; recoge $150 en la trastienda y cambia sombrero/gafas para bajar el reconocimiento."
         }
       },
       {
@@ -701,30 +738,12 @@
         }
       },
       {
-        id: 8, ch: 1, tags: ["SIDE", "MISSABLE"],
-        en: "Steal the Scooter", pt: "Roubar a Scooter para Shirley", es: "Robar el escúter para Shirley",
-        note: {
-          pt: "Roube a scooter de mobilidade de Peggy para liberar o carro da vizinha Shirley em Key Lento.",
-          en: "Steal Peggy's mobility scooter to free up neighbor Shirley's car in Key Lento.",
-          es: "Roba el escúter de movilidad de Peggy para liberar el coche de la vecina Shirley en Key Lento."
-        }
-      },
-      {
-        id: 9, ch: 1, tags: ["MAIN"],
-        en: "Unwanted Attention", pt: "Atenção indesejada", es: "Atención no deseada",
-        note: {
-          pt: "A operação chama a atenção da polícia/rivais; exige despistar perseguidores e proteger a carga usando o ambiente aquático ou terrestre.",
-          en: "A job draws unwanted heat from law enforcement or rivals, requiring you to shake pursuers and protect cargo across land or water.",
-          es: "Un encargo atrae miradas de la policía o rivales; exige despistar perseguidores y proteger la carga por tierra o agua."
-        }
-      },
-      {
         id: 10, ch: 1, tags: ["MAIN"],
         en: "Pipework", pt: "Tubulação", es: "Tuberías",
         note: {
-          pt: "Trabalho aparentemente simples de manutenção na casa de Mandy que rapidamente escala para confusão (não esqueça os Charutos Macizo no chão!).",
-          en: "A seemingly routine plumbing job at Mandy's place that quickly spirals into trouble (don't miss the Macizo Cigars box on the floor!).",
-          es: "Un trabajo de fontanería aparentemente sencillo en casa de Mandy que se complica rápido (¡no olvides los puros Macizo en el suelo!)."
+          pt: "Colete o aluguel da Mandy (casa azul perto da do Jason): desentupe a pia da cozinha com o desentupidor e aperte o cano embaixo dela. Antes de ir embora, pegue a caixa de Charutos Macizo que ela joga no gramado — o buff é perdível.",
+          en: "Collect Mandy's rent (blue house near Jason's): plunge the kitchen sink and wrench the pipe underneath. Before leaving, pick up the Macizo Cigar box she tosses on the lawn — the buff is missable.",
+          es: "Cobra el alquiler de Mandy (casa azul junto a la de Jason): desatasca el fregadero con el desatascador y aprieta la tubería de debajo. Antes de irte, recoge la caja de Puros Macizo que tira al césped; la mejora es perdible."
         }
       },
       {
@@ -737,30 +756,48 @@
         }
       },
       {
+        id: 8, ch: 1, tags: ["SIDE", "MISSABLE"],
+        en: "Steal the Scooter", pt: "Roubar a Scooter para Shirley", es: "Robar el escúter para Shirley",
+        note: {
+          pt: "Roube a scooter de mobilidade de Peggy para liberar o carro da vizinha Shirley em Key Lento.",
+          en: "Steal Peggy's mobility scooter to free up neighbor Shirley's car in Key Lento.",
+          es: "Roba el escúter de movilidad de Peggy para liberar el coche de la vecina Shirley en Key Lento."
+        }
+      },
+      {
         id: 12, ch: 1, tags: ["MAIN"],
         en: "Hey Arnold!", pt: "Ei, Arnold!", es: "¡Oye, Arnold!",
         note: {
-          pt: "Encargo envolvendo um alvo problemático na região; termina em uma decisão moral (matar ou poupar) que afeta diálogos e detalhes posteriores.",
-          en: "Contract targeting a troublemaker in the Keys, ending in a moral choice (kill or spare) that carries subtle repercussions later.",
-          es: "Encargo contra un alborotador de la zona; termina con una decisión moral (matar o perdonar) con repercusiones posteriores."
+          pt: "Encontre o Brian no bar da piscina do Crastenburg Hotel, pegue o Cal e caçe o Arnold em Maroon Key. Perseguição de carro e depois a pé até os docks; escolha matar ou poupar Arnold (o perfil criminal muda) e termine na festa na piscina do Brian.",
+          en: "Meet Brian at the Crastenburg Hotel pool bar, pick up Cal and hunt Arnold on Maroon Key. Chase him by car then on foot to the docks; choose to kill or spare Arnold (your criminal profile changes) and end at Brian's pool party.",
+          es: "Encuentra a Brian en el bar de la piscina del Crastenburg Hotel, recoge a Cal y caza a Arnold en Maroon Key. Síguelo en coche y luego a pie hasta los muelles; mata o perdona a Arnold (tu perfil criminal cambia) y termina en la fiesta de Brian."
         }
       },
       {
         id: 13, ch: 1, tags: ["MAIN"],
         en: "Island Dreams", pt: "Sonhos da Ilha", es: "Sueños de la isla",
         note: {
-          pt: "Missão de exploração e preparação de fachada em Key Lento, aprofundando a rotina e os planos de Jason para sair das Keys.",
-          en: "Exploration and cover setup around Key Lento, deepening Jason's daily routine and ambitions to move beyond the Keys.",
-          es: "Exploración y preparativos en Key Lento, profundizando en la rutina de Jason y sus planes para salir de los Cayos."
+          pt: "Trabalhe para o Kenton na loja Island Dreams: leve o barco ao ponto de mergulho, vista o equipamento amarelo e acompanhe os noivos até o naufrágio Nuestra Señora del Ocio. Varra com o detector de metais, desenterre 3 tesouros e use o arpão no tubarão para salvar o Dobbs; um 4º tesouro opcional abre depois.",
+          en: "Work for Kenton at the Island Dreams shop: boat to the dive spot, suit up in the yellow scuba gear and escort the bachelors to the Nuestra Señora del Ocio wreck. Sweep with the metal detector, dig up 3 treasures and spear-gun the shark to save Dobbs; an optional 4th treasure opens afterwards.",
+          es: "Trabaja para Kenton en su tienda Island Dreams: lleva la lancha al punto de buceo, ponte el equipo amarillo y escolta a los novios hasta el pecio Nuestra Señora del Ocio. Peina con el detector de metales, desentierra 3 tesoros y dispara el arpón al tiburón para salvar a Dobbs; un 4º tesouro opcional se abre después."
         }
       },
       {
         id: 14, ch: 1, tags: ["MAIN"],
         en: "Feng Shui", pt: "Feng Shui", es: "Feng Shui",
         note: {
-          pt: "Tarefa de organização e preparação da casa/esconderijo antes do retorno de Lucia, abrindo espaço para a checklist de boas-vindas.",
-          en: "Tidying and setting up the hideout/house ahead of Lucia's return, setting the stage for her welcome-home checklist.",
-          es: "Acondicionamiento de la casa/escondite antes del regreso de Lucia, abriendo paso a su lista de bienvenida."
+          pt: "Prepare a casa para a Lucia com o Cal: mova TV, mesa de centro, sofá e cadeira (segure L2+R2 para carregar). Depois jogue Tenebrae Lux e Street Trash III no JoySystem — morrer cedo no jogo também serve para passar.",
+          en: "Get the house ready for Lucia with Cal: move the TV, coffee table, couch and chair (hold L2+R2 to carry them). Then play Tenebrae Lux and Street Trash III on the JoySystem — dying early in the game is a valid way through.",
+          es: "Prepara la casa para Lucia con Cal: mueve la TV, la mesa, el sofá y la silla (mantén L2+R2 para cargarlos). Luego juega a Tenebrae Lux y Street Trash III en el JoySystem; morir pronto en el juego también sirve para avanzar."
+        }
+      },
+      {
+        id: 6, ch: 1, tags: ["SIDE"],
+        en: "Fishing with Cal & Kenton's Dives", pt: "Pesca com Cal & Mergulhos do Kenton", es: "Pesca con Cal y Buceos de Kenton",
+        note: {
+          pt: "Cadeia do Cal: aceite o desafio por mensagem, pesque na área marcada da Gambit Bay com isca salgada pequena e mande a foto — cada peixe maior rende buff permanente de Focus. Mergulhos do Kenton: siga o mapa, varra com o detector de metais (luz vermelha → verde) e venda os tesouros na loja dele.",
+          en: "Cal strand: take his text challenge, fish the marked Gambit Bay spot with a Small Saltwater Lure and send the photo — each bigger fish gives a permanent Focus boost. Kenton's dives: follow the map, sweep with the metal detector (red → green light) and sell the treasures at his shop.",
+          es: "Cadena de Cal: acepta su reto por mensaje, pesca en la zona marcada de Gambit Bay con cebo salado pequeño y envía la foto; cada pez más grande da mejora permanente de Enfoque. Buceos de Kenton: sigue el mapa, peina con el detector de metales (luz roja → verde) y vende los tesoros en su tienda."
         }
       },
       {
@@ -785,18 +822,18 @@
         id: 17, ch: 1, tags: ["MAIN"],
         en: "Coming Home", pt: "Voltando para casa", es: "Volviendo a casa",
         note: {
-          pt: "Lucia é liberada e reencontra Jason; marca a virada emocional e narrativa do capítulo (faça a checklist e compre o colar antes de iniciá-la).",
-          en: "Lucia is released and reunites with Jason, marking a major narrative and emotional turning point (complete her welcome checklist and buy the necklace first).",
-          es: "Lucia sale en libertad y se reencuentra con Jason, marcando el giro narrativo y emocional del capítulo (haz su lista y compra el collar antes)."
+          pt: "Antes de buscar a Lucia, faça as 5 compras dela (roupas com a Andy, flores, colar, mercado e corte de cabelo) e conserte a casa para subir o relacionamento. Busque-a na prisão antes das 14h20, deixe a mala de roupas no porta-malas e sigam ao Rusty Anchor: dance com ela, defenda-a dos Aviators e fuja da polícia a pé.",
+          en: "Before picking up Lucia, do her 5 errands (clothes from Andy, flowers, necklace, groceries, haircut) and repair the house to raise the relationship. Collect her from prison before 2:20 PM, stash the clothes bag in the trunk and head to the Rusty Anchor: dance with her, fend off the Aviators and flee the police on foot.",
+          es: "Antes de recoger a Lucia, haz sus 5 recados (ropa con Andy, flores, collar, compra y corte de pelo) y arregla la casa para subir la relación. Recógela en la cárcel antes de las 14:20, deja la bolsa de ropa en el maletero y vayan al Rusty Anchor: baila con ella, defiéndela de los Aviators y huye de la policía a pie."
         }
       },
       {
         id: 18, ch: 1, tags: ["MAIN"],
         en: "Buck Me", pt: "Buck Me", es: "Buck Me",
         note: {
-          pt: "Introduz o app financeiro BuckMe e os primeiros golpes/cobranças em conjunto para levantar dinheiro rápido nas Keys.",
-          en: "Introduces the BuckMe finance app and early joint hustles/collections to build quick cash in the Keys.",
-          es: "Introduce la app financiera BuckMe y los primeros golpes/cobros conjuntos para reunir dinero rápido en los Cayos."
+          pt: "Vá à agência Fleeca em Key Lento e abra a conta BuckMe (Checking + Family Savings) com a Lucia. Mova o bônus de $100 para a Family Savings e comece a juntar os $5.000 do objetivo Save for the Future — a savings sobrevive ao Tourist Trap.",
+          en: "Go to the Fleeca branch in Key Lento and set up the BuckMe account (Checking + Family Savings) with Lucia. Move the $100 welcome gift into Family Savings and start saving the $5,000 for the 'Save for the Future' goal — savings survive Tourist Trap.",
+          es: "Ve a la oficina Fleeca de Key Lento y abre la cuenta BuckMe (Checking + Family Savings) con Lucia. Mueve el regalo de $100 a Family Savings y junta los $5.000 del objetivo Save for the Future; los ahorros sobreviven a Tourist Trap."
         }
       },
       {
@@ -812,29 +849,38 @@
         id: 20, ch: 1, tags: ["MAIN"],
         en: "Clean Up After Donnie", pt: "Limpe a bagunça que Donnie fez", es: "Limpia el desastre de Donnie",
         note: {
-          pt: "Jason e/ou Lucia precisam apagar um rastro perigoso deixado por Donnie antes que a polícia ou rivais localizem o esconderijo.",
-          en: "Covering up a messy trail left behind by Donnie before law enforcement or rivals trace it back to your hideout.",
-          es: "Borrar un rastro peligroso dejado por Donnie antes de que la policía o los rivales lleguen hasta el escondite."
+          pt: "Encontre o pacote no pier dos pântanos a sudoeste de Hamlet e siga de barco até a cabana onde os Kingfishers esconderam a carga. Colete os 3 blocos de cocaína, enfrente os 2 que atacam de airboat e deixe a bolsa no contêiner atrás do trailer do Donnie em Key Lento; $600 chegam depois.",
+          en: "Find the package at the swamp pier southwest of Hamlet and take a boat downriver to the shack where the Kingfishers stashed it. Collect the 3 cocaine bricks, fight the 2 attackers on the airboat and leave the bag in the container behind Donnie's trailer in Key Lento; $600 arrives later.",
+          es: "Encuentra el paquete en el muelle del pantano al suroeste de Hamlet y ve en barco río abajo hasta la choza donde los Kingfishers escondieron la carga. Recoge los 3 ladrillos de cocaína, enfrenta a los 2 que atacan en aerodeslizador y deja la bolsa en el contenedor detrás del tráiler de Donnie en Key Lento; $600 llegan después."
         }
       },
       {
         id: 21, ch: 1, tags: ["MAIN"],
         en: "Down to Earth", pt: "Com os pés no chão", es: "Con los pies en la tierra",
         note: {
-          pt: "Missão mais contida que mostra o atrito entre a ambição rápida de Lucia e a cautela de Jason sobre os próximos passos.",
-          en: "A grounded mission highlighting the tension between Lucia's drive for big scores and Jason's caution about next steps.",
-          es: "Misión más contenida que muestra la tensión entre la ambición de Lucia y la cautela de Jason ante los siguientes pasos."
+          pt: "Lave o barco do Brian na marina e pilote o hidroavião com a Lucia até Bobcat Bay para as entregas aéreas (2 lançadas na água e a 3ª já em voo). Esconda as drogas na máquina de lavar antes da visita do oficial de condicional e apoie a Lucia lá fora.",
+          en: "Pressure-wash Brian's boat at the marina, then fly his seaplane with Lucia to Bobcat Bay for the drops (2 tossed into the water, the 3rd thrown from the air). Hide the drugs in the washing machine before the parole officer's visit and back Lucia up outside.",
+          es: "Limpia el barco de Brian en la marina y pilota su hidroavión con Lucia hasta Bobcat Bay para las entregas (2 al agua y la 3ª desde el aire). Esconde la droga en la lavadora antes de la visita del oficial de libertad condicional y respalda a Lucia fuera."
         }
       },
       {
         id: 22, ch: 1, tags: ["MAIN"],
         en: "Clear Skies", pt: "Céu limpo", es: "Cielos despejados",
         note: {
-          pt: "Operação de transporte/entrega nas ilhas sob tempo aberto, servindo de preparação logística para deixar as Keys.",
-          en: "An island transport/delivery run under clear weather that sets up logistics for moving out of the Keys.",
-          es: "Operación de transporte/entrega entre islas con buen tiempo, preparando la logística para salir de los Cayos."
+          pt: "Pegue o hidroavião no Southwind e voe direto acima do avião do Pilot Pete para escondê-lo do radar até a pista do pântano. Quando os Final Chapter emboscarem o encontro, solte o Donnie, segure as ondas de inimigos e pule de moto para cair no hidroavião dele em fuga.",
+          en: "Take Brian's Dodo from Southwind and fly directly above Pilot Pete's plane to mask him from radar all the way to the swamp airstrip. When the Final Chapter bikers ambush the deal, free Donnie, hold off the waves and jump the motorbike onto his departing seaplane.",
+          es: "Coge el Dodo de Brian en Southwind y vuela justo encima del avión de Pilot Pete para ocultarlo del radar hasta la pista del pantano. Cuando los Final Chapter tiendan la emboscada, libera a Donnie, contiene las oleadas y salta en moto hasta su hidroavión."
+        }
+      },      {
+        id: 123, ch: 1, tags: ["MAIN"],
+        en: "Building a Life", pt: "Construindo uma Vida", es: "Construyendo una vida",
+        note: {
+          pt: "Cena em casa logo após Clear Skies: monte a mesa de centro com a Lucia (minigame de parafusos — ganhar ou perder não muda nada) e treine tiro com ela. Transição obrigatória antes do Swamped.",
+          en: "Home scene right after Clear Skies: assemble the coffee table with Lucia (screw minigame — winning or losing changes nothing) and do some shooting practice. Mandatory transition before Swamped.",
+          es: "Escena en casa justo después de Clear Skies: monta la mesa con Lucia (minijuego de tornillos; ganar o perder no cambia nada) y practica tiro. Transición obligatoria antes de Swamped."
         }
       },
+
       {
         id: 23, ch: 1, tags: ["MAIN"],
         en: "Day Release", pt: "Liberação diurna", es: "Permiso diurno",
@@ -866,9 +912,9 @@
         id: 26, ch: 1, tags: ["MAIN"],
         en: "Swamped", pt: "Alagado", es: "Inundado",
         note: {
-          pt: "Perseguição e tiroteio tenso nos pântanos/canais ao redor de Hamlet; encerra o acesso a Donnie e à missão Ring the Bell!.",
-          en: "High-stakes swamp and waterway pursuit/firefight around Hamlet; locks out Donnie and the Ring the Bell! side quest.",
-          es: "Persecución y tiroteo tenso en los pantanos y canales cerca de Hamlet; cierra el acceso a Donnie y a Ring the Bell!."
+          pt: "Leve o caminhão do Brian ao matadouro dos Kingfishers em Big Pine — a reunião é uma emboscada: lute para fora e salte no Sea Sparrow para perseguir o barco que sequestrou a Lori. Destrua o caminhão vermelho, pule na airboat dela e conte à Lucia sobre a aposentadoria do Brian para subir o relacionamento.",
+          en: "Drive Brian's truck to the Kingfishers' slaughterhouse in Big Pine — the meet is an ambush: fight out and take the Sea Sparrow to chase the boat that snatched Lori. Destroy the red truck, jump onto her airboat and tell Lucia about Brian's retirement for a relationship boost.",
+          es: "Lleva el camión de Brian al matadero de los Kingfishers en Big Pine; la reunión es una emboscada: pelea para salir y toma el Sea Sparrow para perseguir el barco que secuestró a Lori. Destruye la camioneta roja, salta a su aerodeslizador y cuéntale a Lucia sobre la retirada de Brian para subir la relación."
         }
       },
       {
@@ -888,14 +934,23 @@
           en: "During Don Gone, open the trunk of Donnie's car before destroying or sinking the vehicle.",
           es: "Durante Don Gone, abre el maletero del coche de Donnie antes de destruir o hundir el vehículo."
         }
+      },      {
+        id: 124, ch: 1, tags: ["MAIN"],
+        en: "Donnie's Lost Drugs", pt: "As Drogas Perdidas do Donnie", es: "La droga perdida de Donnie",
+        note: {
+          pt: "Leve o barco à zona rosa ao norte de Key Lento (Corsair Key), mergulhe no barco afundado e abra o compartimento de popa para pegar a bolsa de drogas. Entregue no Brian's Lockup para receber $1.200; fechar esta missão e o Don Gone libera o Recalibration.",
+          en: "Boat to the pink search zone north of Key Lento (Corsair Key), dive to the sunken boat and open the stern compartment for the drug bag. Deliver it at Brian's Lockup for $1,200; finishing this and Don Gone unlocks Recalibration.",
+          es: "Lleva la lancha a la zona rosa al norte de Key Lento (Corsair Key), bucea hasta el barco hundido y abre el compartimento de popa para coger la bolsa de droga. Entrégala en Brian's Lockup por $1.200; al terminarla junto con Don Gone se desbloquea Recalibration."
+        }
       },
+
       {
         id: 29, ch: 1, tags: ["MAIN"],
         en: "Recalibration", pt: "Recalibração", es: "Recalibración",
         note: {
-          pt: "Jason e Lucia reavaliam o plano após o desastre com Donnie e decidem aceitar o último grande trabalho antes de tentar deixar as Keys.",
-          en: "Jason and Lucia regroup after the Donnie fallout and decide to take one final score before leaving the Keys.",
-          es: "Jason y Lucia reajustan el plan tras el desastre con Donnie y aceptan un último golpe antes de salir de los Cayos."
+          pt: "Último dia livre antes do ponto de não retorno: compre cerveja, pesque com o Cal (tutorial de pesca) e grille o peixe junto com a Lucia. Antes de dormir, transfira seu dinheiro para o BuckMe/Family Savings — o Tourist Trap limpa o dinheiro do bolso e a casa do Jason some para sempre.",
+          en: "Last free day before the point of no return: grab beers, fish with Cal (fishing tutorial) and grill the catch with Lucia. Before turning in, move your money into BuckMe/Family Savings — Tourist Trap wipes pocket cash and Jason's house is gone for good.",
+          es: "Último día libre antes del punto de no retorno: consigue cervezas, pesca con Cal (tutorial de pesca) y asa la captura con Lucia. Antes de dormir, transfiere tu dinero a BuckMe/Family Savings; Tourist Trap borra el dinero del bolsillo y la casa de Jason desaparece para siempre."
         }
       },
       {
@@ -911,56 +966,73 @@
         id: 31, ch: 1, tags: ["MAIN"],
         en: "Tourist Trap", pt: "Armadilha para turistas", es: "Trampa para turistas",
         note: {
-          pt: "A oferta de Mattia vira uma emboscada; ponto de não retorno que faz a dupla perder a casa, carros e dinheiro fora da conta Family Savings.",
-          en: "Mattia's offer turns into a trap; point of no return where you lose the house, garage vehicles, and all funds outside Family Savings.",
-          es: "La oferta de Mattia resulta ser una trampa; punto de no retorno donde pierdes la casa, los coches y el dinero fuera de Family Savings."
+          pt: "Ponto de não retorno: vista os disfarces no Visitor Center do Grassrivers e pegue a mala no armário 17, no fim do corredor do 2º andar. Vira uma emboscada: lute contra os policiais corruptos, arraste o Jason baleado até o barco e fuja pela água até a casa do Cal — guarde dinheiro em savings e faça save manual antes de começar.",
+          en: "Point of no return: put on the disguises at the Grassrivers Visitor Center and grab the bag from locker 17 at the end of the second-floor walkway. It's a trap: fight the corrupt cops, drag the shot Jason to the boat and escape by water to Cal's house — bank your money and manual save first.",
+          es: "Punto de no retorno: ponte los disfraces en el Visitor Center de Grassrivers y coge la maleta del casillero 17, al final del pasillo del segundo piso. Es una emboscada: pelea contra los policías corruptos, arrastra a Jason herido hasta la lancha y escapa por agua hasta casa de Cal; guarda el dinero y haz una partida manual antes."
         }
       },
       {
         id: 32, ch: 1, tags: ["MAIN"],
         en: "Home Sweet Home", pt: "Lar, doce lar", es: "Hogar, dulce hogar",
         note: {
-          pt: "Retorno caótico à casa de Jason sob pressão para pegar o que restou e fugir às pressas das Leonida Keys.",
-          en: "A chaotic return to Jason's house under heavy pressure to grab remaining essentials and flee the Keys.",
-          es: "Regreso caótico a casa de Jason bajo presión para recoger lo esencial y huir a toda prisa de los Cayos de Leonida."
+          pt: "Como a Lucia, recupere o estoque do Jason na casa em chamas e saia antes da explosão. Escape da caçada policial agachada pelos quintais dos fundos: só a rota da Andy (carro dela junto à Sunbelt Hwy) entrega a jaqueta dela, um item perdível.",
+          en: "As Lucia, grab Jason's stash from the burning house and get out before it explodes. Break the police manhunt by sneaking through the backyards: only the Andy route (her car off Sunbelt Hwy) gives her jacket, a missable item.",
+          es: "Como Lucia, recoge el botín de Jason de la casa en llamas y sal antes de que explota. Rompe el operativo policial escondiéndote por los patios traseros: solo la ruta de Andy (su coche junto a Sunbelt Hwy) da su chaqueta, un objeto perdible."
         }
       },
       {
         id: 33, ch: 1, tags: ["MAIN"],
         en: "Discharge Time", pt: "Tempo de descarga", es: "Hora del alta",
         note: {
-          pt: "Fuga final da região encerrando o Capítulo 1 e levando Jason e Lucia rumo a Port Gellhorn.",
-          en: "Final escape sequence closing out Chapter 1 and sending Jason and Lucia toward Port Gellhorn.",
-          es: "Escape final de la región que cierra el Capítulo 1 y lleva a Jason y Lucia rumbo a Port Gellhorn."
+          pt: "No hospital de Vice City, suba até o quarto 203 do Jason e segure os ataques com ele atirando de cadeira de rodas enquanto a Lucia empurra. Depois, atire da traseira da ambulância em fuga até um trem encerrar a perseguição; o Capítulo 2 começa logo em seguida.",
+          en: "At the Vice City hospital, reach Jason's room 203 and hold off the attackers while he shoots from the wheelchair Lucia pushes. Then shoot from the back of the getaway ambulance until a train ends the chase — Chapter 2 starts right after.",
+          es: "En el hospital de Vice City, sube a la habitación 203 de Jason y contiene los ataques mientras él dispara desde la silla que empuja Lucia. Luego dispara desde la parte trasera de la ambulancia en fuga hasta que un tren acabe con la persecución; el Capítulo 2 empieza justo después."
         }
       },
-
-      // ==================== CHAPTER 2 (34 - 48) ====================
+      // ==================== CHAPTER 2 ====================
       {
         id: 34, ch: 2, tags: ["MAIN"],
         en: "What's in the Bag?", pt: "O que tem na sacola?", es: "¿Qué hay en la bolsa?",
         note: {
-          pt: "Primeiro dia em Port Gellhorn jogando apenas com Lucia; foco em recuperar/identificar o conteúdo da bolsa e arrumar abrigo.",
-          en: "First mission in Port Gellhorn playing solely as Lucia, focused on securing the bag and finding a place to lie low.",
-          es: "Primera misión en Port Gellhorn jugando solo con Lucia, centrada en asegurar la bolsa y encontrar refugio."
+          pt: "Primeiro dia só com a Lucia no Starlet Motel: fale com a gerente Linda e examine a mala do quarto (estátua e hd 'bastion'). Missão de reconhecimento — aproveite para explorar Port Gellhorn antes de mexer no resto.",
+          en: "First day as Lucia alone at the Starlet Motel: talk to manager Linda and inspect the room's bag (the statue and the 'bastion' hard drive). A recon mission — use the chance to explore Port Gellhorn before touching anything else.",
+          es: "Primer día solo con Lucia en el Starlet Motel: habla con la gerente Linda e inspecciona la maleta de la habitación (la estatua y el disco 'bastion'). Misión de reconocimiento; aprovecha para explorar Port Gellhorn antes de tocar nada más."
+        }
+      },      {
+        id: 125, ch: 2, tags: ["MAIN"],
+        en: "Overnight Charges", pt: "Taxas de Pernoite", es: "Cargos por la noche",
+        note: {
+          pt: "Fale com a Linda na recepção: ela cobra $900 adiantados (se você comprou o colar no Cap. 1, a Lucia entrega como garantia). Olhe o mural da recepção: mapa de Port Gellhorn, panfleto do McKittrick Farm e os cartazes de desaparecidos que abrem a linha do serial killer.",
+          en: "Talk to Linda at reception: she wants $900 up front (if you bought the necklace in Chapter 1, Lucia hands it over as collateral). Check the reception wall: the Port Gellhorn map, the McKittrick Farm flyer and the missing-persons posters that open the serial killer strand.",
+          es: "Habla con Linda en recepción: pide $900 por adelantado (si compraste el collar en el Capítulo 1, Lucia lo deja como garantía). Mira el mural de recepción: el mapa de Port Gellhorn, el folleto de McKittrick Farm y los carteles de desaparecidos que abren la línea del asesino serial."
         }
       },
+      {
+        id: 126, ch: 2, tags: ["MAIN"],
+        en: "Take Care of Jason", pt: "Cuide do Jason", es: "Cuida de Jason",
+        note: {
+          pt: "Tarefa recorrente: visite o Jason no quarto 06 ao fim de cada dia (marcador rosa). Repetir no mesmo dia não conta; a tarefa se fecha sozinha depois do Breakfast Run e sobe o relacionamento.",
+          en: "Recurring task: check on Jason in room 06 at the end of each day (pink marker). Same-day repeats don't count; it auto-completes after Breakfast Run and raises the relationship.",
+          es: "Tarea recurrente: visita a Jason en la habitación 06 al final de cada día (marcador rosa). Repetir el mismo día no cuenta; se completa sola después de Breakfast Run y sube la relación."
+        }
+      },
+
       {
         id: 35, ch: 2, tags: ["MAIN"],
         en: "Ambulance Chaser", pt: "Caçador de ambulâncias", es: "Cazador de ambulancias",
         note: {
-          pt: "Lucia se envolve em um esquema oportunista local para levantar dinheiro rápido enquanto mantém perfil baixo em Port Gellhorn.",
-          en: "Lucia gets pulled into a gritty local hustle to make quick cash while keeping a low profile in Port Gellhorn.",
-          es: "Lucia entra en un negocio oportunista local para conseguir dinero rápido sin llamar la atención en Port Gellhorn."
+          pt: "Vaque a ambulância de fuga na velha fazenda leste do motel antes de avançar na linha do Dunk — depois a polícia a encontra e o objetivo some. Perseguição de quad até ela bater; pegue o galão vermelho, jogue gasolina e incinere (ou atire no tanque de oxigênio).",
+          en: "Strip the escape ambulance at the old barn east of the motel before advancing the Dunk strand — after that the police find it and the objective disappears. Chase it on the quad until it crashes; grab the red gas can, douse and ignite it (or shoot the oxygen tank).",
+          es: "Desmantela la ambulancia de fuga en el viejo granjo al este del motel antes de avanzar en la línea de Dunk; después la policía la encuentra y el objetivo desaparece. Persíguela en el quad hasta que choque; coge el bidón rojo, echa gasolina y quémala (o dispara al tanque de oxígeno)."
         }
       },
       {
         id: 36, ch: 2, tags: ["MAIN"],
         en: "Just Moved In", pt: "Acabei de me mudar", es: "Recién mudados",
         note: {
-          pt: "Estabelecimento da base provisória no Starlet Motel e reconhecimento dos arredores de Port Gellhorn.",
-          en: "Settling into the Starlet Motel and getting acquainted with your new stomping grounds in Port Gellhorn.",
-          es: "Instalación en el Starlet Motel y reconocimiento de los alrededores de Port Gellhorn."
+          pt: "Compre os 8 itens marcados na loja Alpha do posto em frente ao motel (refrigerante, barras, fruta, sopa, gaze, bandanas, máquina de cortar e necessaire) — ~$55, pago na coleta. Leve a sacola para o quarto 06; para os analgésicos do Jason, pergunte aos hóspedes (leva à Vicki, quarto 10).",
+          en: "Buy the 8 marked items at the Alpha store across the road (soda, protein bars, fruit, soup, gauze, bandanas, clippers, makeup bag) — about $55, paid on pickup. Carry the bag back to room 06; for Jason's painkillers, ask the motel guests (leads to Vicki in room 10).",
+          es: "Compra los 8 objetos marcados en la tienda Alpha del gasolinero de enfrente (refresco, barritas, fruta, sopa, gasa, bandanas, cortapelos y neceser); unos $55, pagados al recoger. Lleva la bolsa a la habitación 06; para los analgésicos de Jason, pregunta a los huéspedes (lleva a Vicki, habitación 10)."
         }
       },
       {
@@ -976,18 +1048,27 @@
         id: 38, ch: 2, tags: ["SECRET"],
         en: "Arthur Morgan's Hat (RDR2 Easter Egg)", pt: "Chapéu do Arthur Morgan (Easter Egg RDR2)", es: "Sombrero de Arthur Morgan (Easter Egg RDR2)",
         note: {
-          pt: "Encontrado em uma venda de garagem (Yard Sale) em Port Gellhorn.",
-          en: "Found at a Yard Sale in Port Gellhorn.",
-          es: "Se encuentra en una venta de garaje (Yard Sale) en Port Gellhorn."
+          pt: "Na garagem de vendas da Orchard Avenue, no sul de Port Gellhorn (só de dia a partir do Capítulo 2), vá até o sofá branco ao fundo. O chapéu de couro marrom está sobre um estojo de guitarra preto — compre e use (fica no guarda-roupa dos dois personagens).",
+          en: "At the yard sale on Orchard Avenue in southern Port Gellhorn (daytime only, from Chapter 2 on), walk to the white sofa at the back. The brown leather hat sits on a black guitar case — buy and wear it (it stays in both characters' wardrobes).",
+          es: "En el mercadillo de Orchard Avenue, al sur de Port Gellhorn (solo de día desde el Capítulo 2), ve hasta el sofá blanco del fondo. El sombrero de cuero marrón está sobre un estuche de guitarra negro; cómpralo y úsalo (queda en el armario de ambos personajes)."
+        }
+      },      {
+        id: 133, ch: 2, tags: ["SECRET"],
+        en: "Circles of Hell (Satan Easter Egg)", pt: "Círculos do Inferno (Easter Egg do Satan)", es: "Círculos del Infierno (huevo de Pascua de Satán)",
+        note: {
+          pt: "À noite (00h–4h) e sozinho, procure a casa de canto da Gellhorn Avenue perto da Draper Bay com a garagem aberta e luz vermelha (sem marcador). Seja educado com os metalheads Dave e Beelzebub, entre na van e encare a sequência do inferno: mate os lacaios antes de atacar o Satan (barra preta = invulnerável). Recompensa: escopeta única Hellspawn Comshot 12, buff permanente de vida e a van Circles of Hell.",
+          en: "At night (midnight–4 AM) and alone, find the corner house on Gellhorn Avenue near Draper Bay with the garage open and red light (no marker). Be polite to the metalheads Dave and Beelzebub, get in the van and face the hell sequence: kill the minions before attacking Satan (black health bar = invulnerable). Reward: unique Hellspawn Comshot 12 shotgun, permanent max health boost and the Circles of Hell van.",
+          es: "De noche (00:00–4:00) y a solas, busca la casa de esquina de Gellhorn Avenue cerca de Draper Bay con el garaje abierto y luz roja (sin marcador). Sé educado con los metaleros Dave y Beelzebub, sube a la furgoneta y afronta la secuencia del infierno: mata a los esbirros antes de atacar a Satán (barra negra = invulnerable). Recompensa: escopeta única Hellspawn Comshot 12, mejora permanente de salud y la furgoneta Circles of Hell."
         }
       },
+
       {
         id: 39, ch: 2, tags: ["MAIN"],
         en: "Girl's Trip", pt: "Viagem das Meninas", es: "Viaje de chicas",
         note: {
-          pt: "Missão de infiltração/socialização no clube Delights com contatos locais (logo após ela, volte às 18h para ver a dança da Vicki!).",
-          en: "A night out at Delights club mixing nightlife leads with local connections (right after it finishes, return around 6:00 PM for Vicki's dance!).",
-          es: "Noche en el club Delights combinando contactos locales y ambiente nocturno (justo al terminar, vuelve sobre las 18:00 para el baile de Vicki)."
+          pt: "Consiga analgésicos para o Jason: fale com a Vicki no quarto 10 do motel e vá com ela até o lava-rápido. É a Vicki quem depois apresenta o Moses e os trabalhos de carro de Port Gellhorn.",
+          en: "Get painkillers for Jason: talk to Vicki in room 10 of the motel and go with her to the car wash. Vicki is the one who then points you to Moses and the Port Gellhorn car jobs.",
+          es: "Consigue analgésicos para Jason: habla con Vicki en la habitación 10 del motel y ve con ella al lavadero. Vicki es quien te presenta después a Moses y los trabajos de coche de Port Gellhorn."
         }
       },
       {
@@ -998,52 +1079,106 @@
           en: "Right after Girl's Trip and before the next main mission, return to Delights around 6:00 PM to watch Vicki's main stage dance and talk to her.",
           es: "Justo después de Girl's Trip y antes de la siguiente misión, vuelve al club Delights sobre las 18:00 para ver el espectáculo de Vicki y hablar con ella."
         }
+      },      {
+        id: 129, ch: 2, tags: ["SIDE"],
+        en: "Pick Up a Gun", pt: "Pegue uma Arma", es: "Consigue un arma",
+        note: {
+          pt: "Vá à Gellhorn Outfitters (Ammu-Nation de Port Gellhorn): compre qualquer arma no balcão ou retire a sua de graça no armário verde. Marcado depois da Girls' Trip.",
+          en: "Go to Gellhorn Outfitters (Port Gellhorn's Ammu-Nation): buy any weapon at the counter or withdraw one you own for free from the green locker. Marked after Girls' Trip.",
+          es: "Ve a Gellhorn Outfitters (el Ammu-Nation de Port Gellhorn): compra cualquier arma en el mostrador o saca la tuya gratis del armario verde. Se marca después de Girls' Trip."
+        }
       },
+
       {
         id: 41, ch: 2, tags: ["MAIN"],
         en: "Moses", pt: "Moisés", es: "Moisés",
         note: {
-          pt: "Abertura de caminho através de bloqueio ou área hostil para garantir o transporte de carga ou fuga em Port Gellhorn.",
-          en: "Pushing through a blockade or hostile territory to clear a route for transport or getaway in Port Gellhorn.",
-          es: "Abrir paso a través de un bloqueo o zona hostil para asegurar el transporte o la huida en Port Gellhorn."
+          pt: "Roube qualquer carro discreto e leve para o Watkins Auto Parts do Moses. Escaneie os 3 carros do pátio com o WAiNK, use o Slim Jim na Montagne XL e registre seu carro (respray e registro grátis, uma vez) — Moses vira receptador e libera o app Scooter Bros.",
+          en: "Steal any low-key car and take it to Moses's Watkins Auto Parts. Scan the 3 yard cars with the WAiNK app, Slim Jim the Montagne XL and register your car (free respray and one-time registration) — Moses becomes a fence and unlocks the Scooter Bros app.",
+          es: "Roba cualquier coche discreto y llévalo al Watkins Auto Parts de Moses. Escanea los 3 coches del patio con la app WAiNK, usa el Slim Jim en la Montagne XL y registra tu coche (repintado y registro gratis, una vez); Moses se vuelve receptador y desbloquea la app Scooter Bros."
+        }
+      },      {
+        id: 127, ch: 2, tags: ["SIDE"],
+        en: "New Look", pt: "Novo Visual", es: "Nuevo look",
+        note: {
+          pt: "Corte de cabelo na Pearl House Hair Salon (sul de Port Gellhorn, única da cidade): compre qualquer estilo — previews grátis, $52–$75. Obrigatório para 100%.",
+          en: "Haircut at the Pearl House Hair Salon (south Port Gellhorn, the only one in town): buy any hairstyle — previews are free, $52–$75. Required for 100%.",
+          es: "Corte de pelo en Pearl House Hair Salon (sur de Port Gellhorn, la única del pueblo): compra cualquier estilo; las vistas previas son gratis, $52–$75. Obligatorio para el 100%."
         }
       },
+      {
+        id: 128, ch: 2, tags: ["SIDE"],
+        en: "How Do I Look?", pt: "Como Estou?", es: "¿Cómo me veo?",
+        note: {
+          pt: "Compre uma parte de cima e uma de baixo no Bargain World (sul de Port Gellhorn, o mais barato — combo da arara a partir de ~$29). Qualquer loja de roupa serve; obrigatório para 100%.",
+          en: "Buy one top and one pair of pants or shorts at Bargain World (south Port Gellhorn, cheapest — rack combo from about $29). Any clothing store works; required for 100%.",
+          es: "Compra una parte de arriba y una de abajo en Bargain World (sur de Port Gellhorn, el más barato; combo desde unos $29). Sirve cualquier tienda de ropa; obligatorio para el 100%."
+        }
+      },
+      {
+        id: 130, ch: 2, tags: ["SIDE", "MISSABLE"],
+        en: "Gellhorn's Missing Tourists & Missing Person", pt: "Turistas Desaparecidos de Gellhorn & Pessoa Desaparecida", es: "Turistas desaparecidos de Gellhorn y Persona desaparecida",
+        note: {
+          pt: "Linha do serial killer (comece pelos cartazes da recepção): fotografe as 3 pistas da sala de troféus do galpão em frente à oficina do Moses e ache os corpos (carro PRTYGRL no ferro-velho, trailer azul sob a torre d'água, carro no pântano). Na parte 2 o Alvan West te sequestra: na rota SOLO você acorda enterrado na mina do Kalaga Reservoir — as 3 armas únicas (Island Poacher FF-50, Mahi Nipper .38, Mason & Keen Longshot) e os óculos do Alvan SÓ existem nessa rota. Entrar com o parceiro mata o Alvan na hora e perde as armas.",
+          en: "Serial killer strand (start from the reception posters): photograph the 3 clue sets in the trophy room of the warehouse opposite Moses' shop and find the bodies (PRTYGRL car at the junkyard, blue trailer under the water tower, car in the marsh). In part 2 Alvan West kidnaps you: on the SOLO route you wake up buried in the Kalaga Reservoir mine — the 3 unique weapons (Island Poacher FF-50, Mahi Nipper .38, Mason & Keen Longshot) and Alvan's glasses exist ONLY on this route. Going in with your partner kills Alvan on the spot and loses the weapons.",
+          es: "Línea del asesino serial (empieza por los carteles de recepción): fotografía las 3 pistas de la sala de trofeos del almacén frente al taller de Moses y encuentra los cuerpos (coche PRTYGRL en el desguace, remolque azul bajo la torre de agua, coche en el pantano). En la parte 2 Alvan West te secuestra: en la ruta SOLO despiertas enterrado en la mina del embalse de Kalaga; las 3 armas únicas (Island Poacher FF-50, Mahi Nipper .38, Mason & Keen Longshot) y las gafas de Alvan SOLO existen en esta ruta. Ir con tu pareja mata a Alvan al momento y pierdes las armas."
+        }
+      },
+
       {
         id: 42, ch: 2, tags: ["MAIN"],
         en: "Daily Driver", pt: "Carro para uso diário", es: "Coche de diario",
         note: {
-          pt: "Aquisição/roubo de um veículo confiável e discreto para circular por Port Gellhorn sem atrair a polícia.",
-          en: "Acquiring a reliable, low-profile ride to get around Port Gellhorn without drawing police attention.",
-          es: "Conseguir un vehículo fiable y discreto para moverse por Port Gellhorn sin llamar la atención policial."
+          pt: "Roube o Canis Crawler branco '82 no ferro-velho perto da Gellhorn Ave (a cerca do norte é a entrada quieta) e entregue ao Moses sem amassar — $1.250 + $500 de bônus se impecável. Desbloqueia a garagem grátis em Port Gellhorn e o app de imóveis.",
+          en: "Steal the white '82 Canis Crawler at the junk compound off Gellhorn Ave (the north fence is the quiet way in) and deliver it to Moses undamaged — $1,250 plus a $500 clean-condition bonus. Unlocks the free Port Gellhorn garage and the Real Estate app.",
+          es: "Roba el Canis Crawler blanco '82 en el depósito de chatarra de Gellhorn Ave (la verja norte es la entrada tranquila) y entrégalo a Moses sin daños; $1.250 más $500 de bonus por buen estado. Desbloquea el garaje gratis de Port Gellhorn y la app inmobiliaria."
         }
       },
       {
         id: 43, ch: 2, tags: ["MAIN"],
-        en: "Buried", pt: "Enterrada", es: "Enterrada",
+        en: "Slam Dunk", pt: "Enterrada", es: "Enterrada",
         note: {
-          pt: "Trabalho sujo envolvendo recuperação ou ocultação de carga/evidências em áreas rurais ao redor de Port Gellhorn.",
-          en: "Dirty work involving digging up or hiding contraband/evidence in rural spots outside Port Gellhorn.",
-          es: "Trabajo sucio para recuperar u ocultar mercancía/pruebas en zonas rurales cerca de Port Gellhorn."
+          pt: "Vá ao trailer do Dunk e pressione o Dr. Bill para conseguir os analgésicos do Jason: a visita aos Kolts nas docas vira fuga e tiroteio numa pista de pouso a sudoeste de Port Gellhorn. Volte com os remédios e Dunk vira receptador ($1.700) — faça a Ambulance Chaser ANTES desta missão, ou ela se perde.",
+          en: "Meet Dunk at his trailer and pressure Dr. Bill for Jason's painkillers: the Kolts dock visit turns into a chase and a shootout at an airstrip southwest of Port Gellhorn. Return with the meds and Dunk becomes a fence ($1,700) — do Ambulance Chaser BEFORE this mission or it's lost.",
+          es: "Ve al tráiler de Dunk y presionen al Dr. Bill por los analgésicos de Jason: la visita a los Kolts en los muelles se convierte en persecución y tiroteo en una pista al suroeste de Port Gellhorn. Vuelve con los medicamentos y Dunk se vuelve receptador ($1.700); haz Ambulance Chaser ANTES de esta misión o se pierde."
         }
       },
       {
         id: 44, ch: 2, tags: ["MAIN"],
         en: "Breakfast Run", pt: "Corrida do Café da Manhã", es: "A por el desayuno",
         note: {
-          pt: "Missão que começa como uma ida simples pela manhã e vira um assalto ou perseguição improvisada.",
-          en: "A morning run that starts casual and quickly escalates into an impromptu heist or pursuit.",
-          es: "Un encargo matutino que empieza tranquilo y deriva en un golpe o persecución improvisada."
+          pt: "Espere a ligação do Jason, entre no quarto 06 e o arraste para comer waffles no Hank's. Assaltem a sequência de lojas (Hank's, bebidas, brechó e postos): limpe os caixas marcados antes do cronômetro zerar e não mate ninguém para a perseguição final ficar em só 2 estrelas.",
+          en: "Wait for Jason's call, enter room 06 and drag him out for waffles at Hank's. Rob the chain back to back (Hank's, liquor store, thrift store, gas stations): grab the marked registers before each timer runs out and avoid kills so the final chase stays at 2 stars.",
+          es: "Espera la llamada de Jason, entra en la habitación 06 y sácale a desayunar al Hank's. Asalta la cadena seguida (Hank's, licorería, tienda de segunda mano y gasolineras): vacía las cajas marcadas antes de que acabe el cronómetro y evita matar para que la persecución final sea de 2 estrellas."
         }
       },
       {
         id: 45, ch: 2, tags: ["MAIN"],
         en: "Coffee Break", pt: "Pausa para o café", es: "Pausa para el café",
         note: {
-          pt: "Reencontro operacional que desbloqueia a troca livre entre Lucia e Jason no mundo aberto.",
-          en: "Key reunion mission that unlocks free character switching between Lucia and Jason in the open world.",
-          es: "Reencuentro clave que desbloquea el cambio libre entre Lucia y Jason en el mundo abierto."
+          pt: "Caminhe com a Lucia até a cozinha do motel (pegue o card no ímã da geladeira antes do Checking Out) e compre o café de $2 para ela. A missão libera a troca livre de personagens e os 4 alvos (Kingpin Bowling, Avery Pawn, Mud Club e o carro no depósito) — junte $15.000 no BuckMe antes do Checking Out.",
+          en: "Walk with Lucia to the motel kitchen (grab the collectible card on the fridge before Checking Out) and buy her the $2 coffee. The mission unlocks free character switching and four target jobs (Kingpin Bowling, Avery Pawn, Mud Club, impounded car) — bank $15,000 in BuckMe Checking before Checking Out.",
+          es: "Pasea con Lucia hasta la cocina del motel (coge la carta coleccionable de la nevera antes de Checking Out) y cómprale el café de $2. La misión desbloquea el cambio libre de personajes y cuatro objetivos (Kingpin Bowling, Avery Pawn, Mud Club y el coche del depósito); junta $15.000 en BuckMe antes de Checking Out."
+        }
+      },      {
+        id: 131, ch: 2, tags: ["SIDE"],
+        en: "Billy's Mud Club Strand (Thrillbillies to Hometown Heroes)", pt: "Linha do Billy (Thrillbilly Mud Club)", es: "Línea de Billy (Thrillbilly Mud Club)",
+        note: {
+          pt: "Cadeia do Billy no Thrillbilly Mud Club (5 missões, abre no Coffee Break): Thrillbillies — compre os uniformes na barraca e alugue a moto na Roostere's; corrida contra 14, não termine último ($2.500 em 1º). Twist Wrist, Smash, Grab — derrube o carro-forte, detone as portas e leve a sacola ($2.000; guarde a Highwayman Sanchez no Moses). Depois seguem Mall Rats, The Impaler e Hometown Heroes (troféu e dinheiro no cofre do Billy).",
+          en: "Billy's Thrillbilly Mud Club chain (5 missions, opens at Coffee Break): Thrillbillies — buy the merch outfits and rent a bike at Roostere's; race 14 riders, just don't finish last ($2,500 for 1st). Twist Wrist, Smash, Grab — crash the armored van, blow the doors and take the bag ($2,000; keep the Highwayman Sanchez at Moses'). Then come Mall Rats, The Impaler and Hometown Heroes (trophy and cash from Billy's safe).",
+          es: "Cadena de Billy en el Thrillbilly Mud Club (5 misiones, abre en el Coffee Break): Thrillbillies — compra los uniformes en la tienda y alquila la moto en Roostere's; corre contra 14, solo no termines último ($2.500 el 1º). Twist Wrist, Smash, Grab — haz volcar el blindado, revienta las puertas y lleva la bolsa ($2.000; guarda la Highwayman Sanchez en Moses). Luego siguen Mall Rats, The Impaler y Hometown Heroes (trofeo y dinero en la caja de Billy)."
         }
       },
+      {
+        id: 132, ch: 2, tags: ["SIDE"],
+        en: "Port Gellhorn Hits (Avery Pawn, Kingpin Bowling, Impounded Vehicle)", pt: "Assaltos de Port Gellhorn (Avery Pawn, Kingpin Bowling, Impounded Vehicle)", es: "Atracos de Port Gellhorn (Avery Pawn, Kingpin Bowling, Impounded Vehicle)",
+        note: {
+          pt: "Três golpes abertos pelo Coffee Break (qualquer ordem): Avery Pawn — ameace o atendente para o código do cofre de trás (6499, pode variar) e quebre as vitrines (2 estrelas). Kingpin Bowling (Kolts) — leve bomba adesiva; pegue o relógio e a escopeta única Gutterball Moreland 850 (mesa de sinuca) e o cofre (0300) para o troféu Let's Go Bowling. Impounded Vehicle — recupere o carro da Lucia no depósito ao lado da delegacia. O Dunk só paga o que você vender no trailer dele.",
+          en: "Three hits opened by Coffee Break (any order): Avery Pawn — threaten the clerk for the back-safe code (6499, may vary) and smash the cases (2 stars). Kingpin Bowling (Kolts) — bring sticky bombs; grab the watch and the unique Gutterball Moreland 850 shotgun (pool table) plus the safe (0300) for the Let's Go Bowling trophy. Impounded Vehicle — get Lucia's car back from the impound next to the police station. Dunk only pays for what you sell at his trailer.",
+          es: "Tres golpes que abre el Coffee Break (en cualquier orden): Avery Pawn — amenaza al dependiente para el código de la caja trasera (6499, puede variar) y rompe las vitrinas (2 estrellas). Kingpin Bowling (Kolts) — lleva bombas adhesivas; coge el reloj y la escopeta única Gutterball Moreland 850 (mesa de billar) y la caja (0300) para el trofeo Let's Go Bowling. Impounded Vehicle — recupera el coche de Lucia en el depósito junto a la comisaría. Dunk solo paga lo que vendas en su tráiler."
+        }
+      },
+
       {
         id: 46, ch: 2, tags: ["SIDE", "MISSABLE"],
         en: "Port Gellhorn & Grassrivers Strangers & Freaks", pt: "Estranhos & Doidos de Port Gellhorn / Grassrivers", es: "Extraños y Locos de Port Gellhorn / Grassrivers",
@@ -1057,29 +1192,28 @@
         id: 47, ch: 2, tags: ["MAIN"],
         en: "Afternoon Delight", pt: "Delícia da Tarde", es: "Delicia de la tarde",
         note: {
-          pt: "Operação coordenada entre Jason e Lucia em plena luz do dia para reunir recursos antes de partirem para Vice City.",
-          en: "A daylight joint operation between Jason and Lucia to stack cash before moving on to Vice City.",
-          es: "Operación coordinada a plena luz del día entre Jason y Lucia para reunir fondos antes de ir a Vice City."
+          pt: "Assalte o chefe da Vicki no clube Delights em plena luz do dia — a missão paga $10.000 e traz um cofre com código e uma escolha. Costuma ser o que fecha a meta dos $15.000 para ir a Vice City.",
+          en: "Rob Vicki's boss at the Delights club in broad daylight — it pays $10,000 and includes a safe with a code and a choice. This is usually what closes the $15,000 goal for Vice City.",
+          es: "Atraca al jefe de Vicki en el club Delights a plena luz del día; paga $10.000 e incluye una caja fuerte con código y una elección. Suele ser lo que cierra el objetivo de los $15.000 para Vice City."
         }
       },
       {
         id: 48, ch: 2, tags: ["PONR", "MAIN"],
         en: "Checking Out", pt: "Verificando", es: "Dejando el motel",
         note: {
-          pt: "Saída definitiva do Starlet Motel rumo a Vice City (ponto de não retorno — veículos em Port Gellhorn são apreendidos; dinheiro e armas são mantidos).",
-          en: "Final checkout from the Starlet Motel bound for Vice City (point of no return — vehicles stored in Port Gellhorn get impounded; cash and weapons carry over).",
-          es: "Salida definitiva del Starlet Motel rumbo a Vice City (punto de no retorno — los vehículos guardados en Port Gellhorn se confiscan; dinero y armas se conservan)."
+          pt: "Ponto de não retorno do Capítulo 2: interaja com a porta do banheiro para pegar a mala (o quarto 06 some para sempre — recolha antes os cards da Vicki e Victor e as revistas do motel). Defenda o motel com a escopeta da cama, siga o Jason de Sanchez e pule para dentro do carro dele na fuga.",
+          en: "Chapter 2 point of no return: interact with the bathroom door to grab the case (room 06 is gone for good — collect the Vicki and Victor cards and the motel magazines first). Defend the motel with the bed shotgun, follow Jason on the Sanchez and jump into his car during the getaway.",
+          es: "Punto de no retorno del Capítulo 2: interactúa con la puerta del baño para coger la maleta (la habitación 06 desaparece para siempre; recoge antes las cartas de Vicki y Victor y las revistas). Defiende el motel con la escopeta de la cama, sigue a Jason en la Sanchez y salta a su coche durante la huida."
         }
       },
-
-      // ==================== CHAPTER 3 (49 - 81) ====================
+      // ==================== CHAPTER 3 ====================
       {
         id: 49, ch: 3, tags: ["MAIN"],
         en: "Welcome to Vice City", pt: "Bem-vindo à Vice City", es: "Bienvenido a Vice City",
         note: {
-          pt: "Chegada à metrópole e mudança para o apartamento de Bayside, abrindo o mapa principal de Vice City.",
-          en: "Arriving in the metropolis and moving into the Bayside apartment, opening up Vice City.",
-          es: "Llegada a la metrópolis y mudanza al apartamento de Bayside, abriendo Vice City."
+          pt: "Vá ao Jack of Hearts em Crosstown, siga o Dre'Quan pelos fundos até o Boobie Ike e depois ao apartamento 201 do Bayside (2º andar). Aceite ou recuse a nota do Dre'Quan para jogar nos dançarinos; o apartamento vira base do capítulo, com vaga de carro.",
+          en: "Drive to the Jack of Hearts in Crosstown, follow Dre'Quan through the back to Boobie Ike, then on to Bayside apartment 201 (second floor). Accept or decline Dre'Quan's cash for the dancers — the apartment becomes the chapter's base with car storage.",
+          es: "Ve al Jack of Hearts en Crosstown, sigue a Dre'Quan por atrás hasta Boobie Ike y después al apartamento 201 de Bayside (segundo piso). Acepta o rechaza el dinero de Dre'Quan para las bailarinas; el apartamento es la base del capítulo, con plaza de coche."
         }
       },
       {
@@ -1095,27 +1229,45 @@
         id: 51, ch: 3, tags: ["SECRET"],
         en: "Bayside Fox Rescue", pt: "Resgate da Raposa (Bayside)", es: "Rescate del zorro (Bayside)",
         note: {
-          pt: "Encontro noturno único em Bayside; chegue ao esconderijo antes que a polícia atire na raposa.",
-          en: "Unique nighttime encounter in Bayside; reach the hideout before police shoot the fox.",
-          es: "Encuentro nocturno único en Bayside; llega al escondite antes de que la policía dispare al zorro."
+          pt: "Encontro noturno (21h–4h) perto do apartamento do Bayside: pare e ofereça carona ao homem-fantasia de raposa (Chase) antes que a polícia atire. Com o nível de 3 estrelas, vá à garagem marcada e leve a van até o esconderijo dos furries em Sabal Circle — escolha a SMG Furry DW-9 ou o dinheiro (perdível se você passar reto).",
+          en: "Night-only encounter (9 PM–4 AM) near the Bayside apartment: stop and offer the costumed fox (Chase) a ride before the police shoot him. With a 3-star wanted level, head to the marked garage and drive the van to the furries' hideout at Sabal Circle — pick the Furry DW-9 SMG or the cash (missable if you drive past).",
+          es: "Encuentro nocturno (21:00–4:00) cerca del apartamento de Bayside: para y ofrece un aventón al hombre disfrazado de zorro (Chase) antes de que la policía le dispare. Con nivel de 3 estrellas, ve al garaje marcado y lleva la furgoneta al escondite de los furries en Sabal Circle; elige la SMG Furry DW-9 o el dinero (perdible si pasas de largo)."
+        }
+      },      {
+        id: 140, ch: 3, tags: ["SIDE"],
+        en: "Scarlet Sun (Return to Scarlet)", pt: "Scarlet Sun (Volte para a Scarlet)", es: "Scarlet Sun (Vuelve con Scarlet)",
+        note: {
+          pt: "Encontro com a médium Scarlet na barraca da estrada em Grayson (Lummox County): a primeira leitura é gratuita com qualquer personagem; dias depois ela chama para a segunda — vá sozinho e aceite (o final quebra a quarta parede). Dá para pegar $30 do pote de gorjetas.",
+          en: "Encounter with the medium Scarlet at the roadside tent in Grayson (Lummox County): the first reading is free with either character; days later she calls you back for the second — go alone and accept (the ending breaks the fourth wall). You can grab $30 from the tip jar.",
+          es: "Encuentro con la médium Scarlet en la barraca de carretera de Grayson (Lummox County): la primera lectura es gratis con cualquier personaje; días después te llama para la segunda; ve solo y acepta (el final rompe la cuarta pared). Puedes coger $30 del bote de propinas."
         }
       },
+
       {
         id: 52, ch: 3, tags: ["MAIN"],
         en: "Dealer's Choice", pt: "Escolha do revendedor", es: "Elección del traficante",
         note: {
-          pt: "Primeiro contato com o mercado de tráfico/revenda de drogas de médio porte em Vice City.",
-          en: "Breaking into Vice City's mid-level drug trade and navigating supplier/buyer dynamics.",
-          es: "Primer contacto con el mercado de narcotráfico y distribución de nivel medio en Vice City."
+          pt: "No Jack of Hearts, suba ao estúdio, acompanhe o Dre'Quan até o Boobie e leve a Dubsta até o apartamento do Tyrone para escolher o produto. Na venda: Pure (passa limpo) ou Cut (aceite metade do preço ou brigue) — o gancho que você escolher na gravação aparece depois em Top Billing.",
+          en: "At the Jack of Hearts, take the stairs to the studio, follow Dre'Quan to Boobie and drive his Dubsta to Tyrone's apartment to pick the product. At the deal: choose Pure (clean pass) or Cut (halve the price or fight) — the hook you pick during the recording comes back in Top Billing.",
+          es: "En el Jack of Hearts, sube al estudio, sigue a Dre'Quan hasta Boobie y lleva la Dubsta al apartamento de Tyrone para elegir el producto. En la venta: elige Pure (pasa limpio) o Cut (cobra la mitad o pelea); el gancho que elijas en la grabación vuelve en Top Billing."
+        }
+      },      {
+        id: 134, ch: 3, tags: ["MAIN"],
+        en: "Encrypted Hard Drive", pt: "HD Criptografado", es: "Disco duro cifrado",
+        note: {
+          pt: "Cena no apartamento do Bayside: o Cal não consegue decifrar o hd do Tourist Center. O passo é esperar — a ligação do Brian cerca de 1 dia depois completa a tarefa e abre o Meet the Heders.",
+          en: "Bayside apartment scene: Cal can't crack the Tourist Center hard drive. The objective is to wait — Brian's call about a day later completes the task and opens Meet the Heders.",
+          es: "Escena en el apartamento de Bayside: Cal no puede descifrar el disco del Tourist Center. El objetivo es esperar; la llamada de Brian alrededor de un día después completa la tarea y abre Meet the Heders."
         }
       },
+
       {
         id: 53, ch: 3, tags: ["MAIN"],
         en: "Meet the Heders", pt: "Conheça os Heders", es: "Conoce a los Heder",
         note: {
-          pt: "Apresentação aos Heders, abrindo conexões influentes para negócios maiores na cidade.",
-          en: "Introduction to the Heders, opening doors to deeper connections and bigger scores in the city.",
-          es: "Presentación con los Heder, abriendo contactos influyentes para negocios más grandes en la ciudad."
+          pt: "Vista-se no apartamento e jante com Brian e Lori no restaurante da cobertura (peça Surf and Turf para a Lucia e suba o relacionamento). Depois, como a Lucia, use a van branca como disfarce, corte o lacre do contêiner SCOOP amarelo com a Cut-off Tool nova e fuja da Guardia Brothers com o Tempesta roubado.",
+          en: "Dress up at the apartment and dine with Brian and Lori at the rooftop restaurant (order the Surf and Turf for Lucia to raise the relationship). Then, as Lucia, use the white van as a disguise, cut the yellow SCOOP container's seal with the new Cut-off Tool and outrun the Guardia Brothers in the stolen Tempesta.",
+          es: "Vístete en el apartamento y cena con Brian y Lori en el restaurante de la azotea (pide Surf and Turf para Lucia y sube la relación). Luego, como Lucia, usa la furgoneta blanca de disfraz, corta el sello del contenedor SCOOP amarillo con la Cortadora nueva y escapa de los Guardia Brothers en el Tempesta robado."
         }
       },
       {
@@ -1131,54 +1283,72 @@
         id: 55, ch: 3, tags: ["MAIN"],
         en: "Mami Knows Best", pt: "Mamãe sabe tudo", es: "Mami sabe más",
         note: {
-          pt: "Encargo envolvendo a matriarca/chefe local, misturando negociação tensa e defesa de interesses.",
-          en: "A job for a prominent local matriarch/shot-caller, blending tense negotiation with street muscle.",
-          es: "Encargo para una jefa/matriarca local, combinando negociación tensa y protección de intereses."
+          pt: "Leve a mãe Mia à casa de Hamlet, limpe a entrada e puxe o colchão da piscina com ela. Quando o jacaré agarrar a perna dela, atire rápido (demora e a missão falha); depois pegue a escavadeira, destrua a casa da gangue M7 e leve Mia ao escritório.",
+          en: "Take Mia to her Hamlet listing, clear the front lawn and help her pull the mattress from the pool. When the alligator grabs her leg, shoot fast (too slow and the mission fails) — then grab the excavator, wreck the M7 gang's house and drive Mia to her office.",
+          es: "Lleva a Mia a su casa de Hamlet, limpia el jardín y ayúdala a sacar el colchón de la piscina. Cuando el caimán agarre su pierna, dispara rápido (si tardas, falla la misión); luego coge la excavadora, destroza la casa de la banda M7 y lleva a Mia a su oficina."
         }
       },
       {
         id: 56, ch: 3, tags: ["MAIN"],
         en: "South Leonida Real Estate", pt: "Propriedade South Leonida", es: "Inmobiliaria South Leonida",
         note: {
-          pt: "Esquema de fachada imobiliária e lavagem de dinheiro para expandir a atuação da dupla em Vice City.",
-          en: "Real estate front and money-laundering angle to expand Jason and Lucia's foothold in Vice City.",
-          es: "Esquema inmobiliario y de lavado de dinero para ampliar la presencia de la pareja en Vice City."
+          pt: "Espere a chamada da Mia e siga o carro dos sequestradores sem ser vista (seta branca = distância boa). Depois visite as 3 propriedades com ela e, na última, limpe o quintal e a frente; atire no Viper quando ele segurar Mia — ou espere ela atacá-lo primeiro.",
+          en: "Wait for Mia's call, then tail the kidnappers' car without being seen (white arrow = good distance). Tour the 3 properties with her and clear the backyard and front at the last one; shoot Viper when he holds Mia hostage — or wait for her to attack him first.",
+          es: "Espera la llamada de Mia y sigue el coche de los secuestradores sin que te vean (flecha blanca = buena distancia). Recorre las 3 propiedades con ella y limpia el patio y la fachada en la última; dispara a Viper cuando retenga a Mia, o espera a que ella lo ataque primero."
+        }
+      },      {
+        id: 136, ch: 3, tags: ["MAIN"],
+        en: "Send Money to Lorena (x2)", pt: "Envie Dinheiro para a Lorena (x2)", es: "Envía dinero a Lorena (x2)",
+        note: {
+          pt: "A tia da Lucia, Lorena, cuida do Tomás: mande $5.000 pelo BuckMe quando ela ligar (logo após o Mami Knows Best) e mais $5.000 dias depois, quando ela mandar fotos do Tommy. Depois o banco sinaliza as transferências e ela pede para parar.",
+          en: "Lucia's aunt Lorena looks after Tomás: send $5,000 via BuckMe when she calls (right after Mami Knows Best) and another $5,000 days later when she texts photos of Tommy. Afterwards the bank flags the transfers and she asks you to stop.",
+          es: "La tía de Lucia, Lorena, cuida de Tomás: envía $5.000 por BuckMe cuando llame (justo después de Mami Knows Best) y otros $5.000 días después, cuando mande fotos de Tommy. Luego el banco señala las transferencias y ella pide que pares."
         }
       },
+
       {
         id: 57, ch: 3, tags: ["MAIN"],
         en: "Tyrone", pt: "Tyrone", es: "Tyrone",
         note: {
-          pt: "Encontro e acerto de contas/parceria com Tyrone, figura ligada às ruas e esquemas de Vice City.",
-          en: "Linking up with Tyrone in a street-level job that tests trust and escalates into action.",
-          es: "Encuentro y encargo con Tyrone, figura vinculada a los bajos fondos de Vice City."
+          pt: "Vá ao apartamento do Tyrone no Imperial Plaza, La Perle — missão quase toda de cutscene. Ele compra o que você pegar nas ruas (menos o Kitty Litter, do qual quer parte) e o Dook manda o endereço do Charles, abrindo Here, Kitty Kitty.",
+          en: "Go to Tyrone's apartment at Imperial Plaza, La Perle — almost all cutscene. He buys whatever you pick up on the street (except Kitty Litter, where he wants a cut) and Dook texts Charles's address, opening Here, Kitty Kitty.",
+          es: "Ve al apartamento de Tyrone en Imperial Plaza, La Perle; es casi toda cinemática. Él compra lo que recojas por la calle (salvo el Kitty Litter, del que quiere parte) y Dook envía la dirección de Charles, abriendo Here, Kitty Kitty."
         }
       },
       {
         id: 58, ch: 3, tags: ["MAIN"],
         en: "Here, Kitty Kitty", pt: "Aqui, gatinho gatinho", es: "Aquí, minino, minino",
         note: {
-          pt: "Missão de busca/captura com tom caótico e bem-humorado envolvendo um alvo exótico em Vice City.",
-          en: "A chaotic, darkly comedic recovery/capture mission centered on an exotic target in Vice City.",
-          es: "Misión caótica y con toque de humor negro para localizar o capturar un objetivo exótico en Vice City."
+          pt: "Descubra onde está o Charles: pague $20 ao homem da porta ou arrombe o quarto e leia o recibo da Aline's Thrift Store. Perseguição pelo acampamento de sem-teto de La Perle — derrube os agressores no corpo a corpo (não atire) e pegue a bolsa rosa de Kitty Litter com o corpo dele.",
+          en: "Find out where Charles is: pay the man at the doorway $20 or break into the bedroom and read the Aline's Thrift Store receipt. Chase him through the La Perle homeless camp — knock the attackers down in melee (don't shoot) and take the pink Kitty Litter bag from his body.",
+          es: "Descubre dónde está Charles: paga $20 al hombre de la puerta o fuerza el dormitorio y lee el recibo de Aline's Thrift Store. Persíguelo por el campamento de sin techo de La Perle; derriba a los agresores a golpes (no dispares) y coge la bolsa rosa de Kitty Litter de su cuerpo."
+        }
+      },      {
+        id: 141, ch: 3, tags: ["SIDE"],
+        en: "Tyrone's Kitty Litter Strand", pt: "Linha do Tyrone (Kitty Litter)", es: "Línea de Tyrone (Kitty Litter)",
+        note: {
+          pt: "Cadeia do Tyrone depois do Here, Kitty Kitty: destrua os laboratórios de Kitty Litter (Take Out Kitty Litter) e finalize em Spin On This; depois volte para pegar o presente do Tyrone — SMG dourada W-10 única. É ele quem compra o que você roubar nas ruas.",
+          en: "Tyrone's chain after Here, Kitty Kitty: take out the Kitty Litter labs (Take Out Kitty Litter) and finish with Spin On This; then come back for Tyrone's gift — a unique gold W-10 SMG. He's the one buying whatever you steal on the streets.",
+          es: "Cadena de Tyrone tras Here, Kitty Kitty: destruye los laboratorios de Kitty Litter (Take Out Kitty Litter) y termina en Spin On This; luego vuelve a por el regalo de Tyrone: una SMG dorada W-10 única. Él compra lo que robes por las calles."
         }
       },
+
       {
         id: 59, ch: 3, tags: ["MAIN"],
         en: "Car Service", pt: "Serviços de automóveis", es: "Servicio de coches",
         note: {
-          pt: "Transporte VIP e fuga de emboscada que apresenta contatos importantes do submundo automotivo.",
-          en: "High-stakes driving/escort job that turns into an ambush and introduces underworld wheelmen/fixers.",
-          es: "Traslado de alto riesgo que deriva en emboscada y presenta contactos clave del mundo del motor."
+          pt: "Infiltre-se na oficina de desmanche em Salton pela van branca e o telhado (cuidado com os guardas e o cachorro — atirar no cão derruba muito o perfil). Roube o Schafter V12 e entregue no Leonida Auto World: $3.000 do Randy e a lista de carros dele liberada.",
+          en: "Slip into the Salton chop shop via the white van and the roof (mind the guards and the dog — shooting it wrecks your criminal profile). Steal the Schafter V12 and deliver it to Leonida Auto World: $3,000 from Randy and his car request list unlocked.",
+          es: "Infíltrate en el desguace de Salton por la furgoneta blanca y el tejado (cuidado con los guardias y el perro; dispararle hunde tu perfil). Roba el Schafter V12 y entrégalo en Leonida Auto World: $3.000 de Randy y su lista de coches desbloqueada."
         }
       },
       {
         id: 60, ch: 3, tags: ["SIDE", "MISSABLE"],
         en: "Street Races & Race Against Yago", pt: "Corridas de Rua & Race Against Yago", es: "Carreras callejeras y Race Against Yago",
         note: {
-          pt: "Participe da primeira corrida de rua de Vice City e, assim que surgir o convite cronometrado Race Against Yago, faça imediatamente para ganhar o carro dele.",
-          en: "Enter your first Vice City street race and immediately accept the timed Race Against Yago invite when it pops up to win his car for free.",
-          es: "Participa en la primera carrera callejera de Vice City y, en cuanto aparezca la invitación cronometrada Race Against Yago, hazla de inmediato para ganar su coche."
+          pt: "Cadeia do Yago (4 corridas): Join a Street Race (encontro em Salton), Bumper to Bumper (monte o kit de corrida na Euroform e corra até Waning Sands), Race Against Yago — aparece com relógio de areia, faça já, $3.800 — e Brother to Brother: o Yago morre e você fica com o Annis Elegy dele e as cédulas marcadas.",
+          en: "Yago's chain (4 races): Join a Street Race (Salton meet), Bumper to Bumper (fit the race kit at Euroform and drive to Waning Sands), Race Against Yago — hourglass icon, do it immediately, $3,800 — and Brother to Brother: Yago dies and you keep his Annis Elegy plus the marked bills.",
+          es: "Cadena de Yago (4 carreras): Join a Street Race (encuentro en Salton), Bumper to Bumper (monta el kit de carrera en Euroform y corre hasta Waning Sands), Race Against Yago — aparece con reloj de arena, hazla ya, $3.800 — y Brother to Brother: Yago muere y te quedas con su Annis Elegy y los billetes marcados.",
         }
       },
       {
@@ -1189,131 +1359,41 @@
           en: "Visit the gym with Jason and Lucia together; answer her phone call the next day for a timed optional hangout.",
           es: "Ve al gimnasio con Jason y Lucia juntos; contesta su llamada al día siguiente para el encuentro opcional."
         }
+      },      {
+        id: 139, ch: 3, tags: ["SIDE"],
+        en: "Kenton's Maritime Dispute", pt: "Disputa Marítima do Kenton", es: "Disputa marítima de Kenton",
+        note: {
+          pt: "O Kenton volta no Cap. 3 (faça antes o Check-in na loja dele no Cap. 1, após os 3 primeiros conjuntos de mergulho): no Maritime Dispute, siga para Gambit Bay, mergulhe com detector e arpão até o avião afundado, prenda os balões nas cargas e escolte o Kenton para fora do navio. Recompensa: troféu This Was No Boat Accident e os 2 últimos pontos de mergulho (Bobcat e Belpoint Strait).",
+          en: "Kenton returns in Chapter 3 (do the Chapter 1 shop Check-in after the first 3 dive sets first): in Maritime Dispute, head to Gambit Bay, dive with detector and speargun to the sunken plane, attach lift balloons to the crates and escort Kenton out of the ship. Reward: This Was No Boat Accident trophy and the final 2 dive sites (Bobcat and Belpoint Strait).",
+          es: "Kenton vuelve en el Capítulo 3 (haz antes el Check-in en su tienda del Capítulo 1, tras los 3 primeros conjuntos): en Maritime Dispute, ve a Gambit Bay, bucea con detector y arpón hasta el avión hundido, ata los globos a las cajas y escolta a Kenton fuera del barco. Recompensa: trofeo This Was No Boat Accident y los 2 últimos puntos de buceo (Bobcat y Belpoint Strait)."
+        }
       },
+
       {
         id: 62, ch: 3, tags: ["MAIN"],
         en: "Top Billing", pt: "Destaque", es: "Cabeza de cartel",
         note: {
-          pt: "Infiltração no cenário de celebridades/vida noturna de Vice City para garantir acesso a um alvo de alto escalão.",
-          en: "Working the Vice City nightlife and celebrity scene to get close to a high-profile mark.",
-          es: "Infiltración en el ambiente nocturno y de celebridades de Vice City para acercarse a un objetivo de peso."
+          pt: "Acompanhe o show das Real Dimez no Jack of Hearts e siga a Roxy até uma festa em Salton. Abra a passagem: solte o cachorro pela porta da cozinha (ou negocie com a Jacki), derrube o Kamal, corte a energia na caixa verde da calçada e escolte a Roxy para fora.",
+          en: "Watch the Real Dimez show at the Jack of Hearts and follow Roxy to a house party in Salton. Clear the way: let the dog out the kitchen door (or talk Jacki down), knock Kamal out, cut power at the green sidewalk box and escort Roxy out.",
+          es: "Asiste al show de las Real Dimez en el Jack of Hearts y sigue a Roxy hasta una fiesta en Salton. Abre paso: suelta al perro por la puerta de la cocina (o negocia con Jacki), noquea a Kamal, corta la luz en la caja verde de la acera y escolta a Roxy fuera."
         }
       },
       {
         id: 63, ch: 3, tags: ["MAIN"],
         en: "Boobie Time", pt: "Boobie Time", es: "Hora de Boobie",
         note: {
-          pt: "Missão focada em Boobie Ike e na operação de casas noturnas, elevando o patamar financeiro da dupla.",
-          en: "A mission tied to Boobie Ike and nightclub operations that pushes the duo into bigger money.",
-          es: "Misión centrada en Boobie Ike y los negocios nocturnos, elevando el nivel económico de la pareja."
+          pt: "Acompanhe o Boobie nas cobranças em Crosstown e Rockridge e siga para o clube inacabado do Big Mike. Quando roubarem a bolsa dele, perca os ladrões de Seashark pelo rio e passe por cima da bolsa para recolhê-la; termina no Tropik Haze, liberando o Yasmani como receptador.",
+          en: "Ride with Boobie on his collection stops in Crosstown and Rockridge, then on to Big Mike's unfinished club. When thieves grab his cash bag, chase them down the river on a Seashark and ride over the bag to collect it; ends at the Tropik Haze, unlocking Yasmani as a fence.",
+          es: "Acompaña a Boobie en sus cobradas en Crosstown y Rockridge y sigue hasta el club inacabado de Big Mike. Cuando los ladrones cojan su bolsa, persíguelos en Seashark por el río y pasa por encima para recogerla; termina en el Tropik Haze, desbloqueando a Yasmani como receptador."
         }
       },
       {
         id: 64, ch: 3, tags: ["MAIN"],
         en: "First Impressions", pt: "Primeiras Impressões", es: "Primeras impresiones",
         note: {
-          pt: "Primeira reunião formal com representantes ligados ao cartel/investidores pesados; exige manter o disfarce e a postura.",
-          en: "First high-stakes meeting with cartel-connected heavyweights where keeping composure and cover is critical.",
-          es: "Primera reunión formal con pesos pesados vinculados al cártel, donde mantener la compostura es clave."
-        }
-      },
-      {
-        id: 65, ch: 3, tags: ["MAIN"],
-        en: "Caught Slipping", pt: "Flagrado escorregando", es: "Pillado en un renuncio",
-        note: {
-          pt: "Um deslize de um aliado expõe a operação; exige resgate rápido e contenção de testemunhas ou perseguidores.",
-          en: "An ally's mistake blows cover on an operation, forcing a fast rescue and cleanup before things spiral further.",
-          es: "Un descuido de un aliado expone la operación, obligando a un rescate rápido y a controlar las consecuencias."
-        }
-      },
-      {
-        id: 66, ch: 3, tags: ["MAIN"],
-        en: "Crosstown Traffic", pt: "Trânsito transversal", es: "Tráfico cruzado",
-        note: {
-          pt: "Corrida/escolta caótica cortando Vice City sob fogo cruzado para entregar uma carga dentro do prazo.",
-          en: "A frantic cross-city run through Vice City traffic under pressure to deliver a package on time.",
-          es: "Carrera/escolta frenética atravesando el tráfico de Vice City bajo presión para entregar a tiempo."
-        }
-      },
-      {
-        id: 67, ch: 3, tags: ["MAIN"],
-        en: "Credit Check", pt: "Análise de crédito", es: "Comprobación de crédito",
-        note: {
-          pt: "Invasão ou pressão financeira para liberar fundos e credenciais essenciais para o próximo grande assalto.",
-          en: "Pressuring or infiltrating targets to secure funds and access needed for upcoming major jobs.",
-          es: "Presión o infiltración para liberar fondos y credenciales clave de cara a los grandes golpes."
-        }
-      },
-      {
-        id: 68, ch: 3, tags: ["MAIN"],
-        en: "Steal the Zorrusso for Randy", pt: "Roube o Zorroso para Randy", es: "Roba el Zorrusso para Randy",
-        note: {
-          pt: "Roubo de um supercarro específico para Randy, que desbloqueia a lista de carros (Randy's Wish List).",
-          en: "Stealing a prized Zorrusso sports car for Randy, unlocking Randy's Wish List car-theft side activities.",
-          es: "Robo de un deportivo Zorrusso para Randy, desbloqueando la lista de robo de coches (Randy's Wish List)."
-        }
-      },
-      {
-        id: 69, ch: 3, tags: ["SIDE"],
-        en: "Vice City Side Hustles (Pilot Pete, Yasmani, Andy & Papa Audacity)", pt: "Atividades de Vice City (Pilot Pete, Yasmani, Andy & Papa Audacity)", es: "Actividades de Vice City (Pilot Pete, Yasmani, Andy y Papa Audacity)",
-        note: {
-          pt: "Pilot Pete (5 voos de contrabando rendendo ~$92k), Yasmani (joalherias/caixas eletrônicos), Andy / Cellerica (com Lucia em Bellville) e Papa Audacity (South Ocean Beach).",
-          en: "Pilot Pete (5 smuggling flights paying ~$92k), Yasmani (jewelry/ATM robberies), Andy / Cellerica (as Lucia in Bellville), and Papa Audacity (South Ocean Beach).",
-          es: "Pilot Pete (5 vuelos de contrabando que pagan ~$92k), Yasmani (joyerías/cajeros), Andy / Cellerica (con Lucia en Bellville) y Papa Audacity (South Ocean Beach)."
-        }
-      },
-      {
-        id: 70, ch: 3, tags: ["SECRET"],
-        en: "Monty's 1992 Pistol", pt: "Pistola 1992 do Monty", es: "Pistola 1992 de Monty",
-        note: {
-          pt: "Arma única coletável disponível durante a exploração de Vice City neste capítulo.",
-          en: "Unique collectible weapon obtainable while exploring Vice City during this chapter.",
-          es: "Arma única coleccionable disponible al explorar Vice City durante este capítulo."
-        }
-      },
-      {
-        id: 71, ch: 3, tags: ["MAIN"],
-        en: "Sinfrontera National Bank", pt: "Banco Nacional Sinfrontera", es: "Banco Nacional Sinfrontera",
-        note: {
-          pt: "Grande assalto a banco em Vice City, exigindo coordenação entre Jason e Lucia sob pressão policial.",
-          en: "Major bank heist in Vice City demanding tight coordination between Jason and Lucia and a clean getaway.",
-          es: "Gran atraco bancario en Vice City que exige coordinación entre Jason y Lucia y una huida limpia."
-        }
-      },
-      {
-        id: 72, ch: 3, tags: ["MAIN"],
-        en: "Security Expert", pt: "Especialista em Segurança", es: "Experto en seguridad",
-        note: {
-          pt: "Recrutamento ou teste de um especialista para contornar cofres e sistemas de segurança ligados ao cartel.",
-          en: "Recruiting or vetting a security specialist to bypass high-end vaults and cartel security systems.",
-          es: "Reclutar o probar a un especialista en seguridad para burlar cajas fuertes y sistemas del cártel."
-        }
-      },
-      {
-        id: 73, ch: 3, tags: ["MAIN"],
-        en: "Ride or Die", pt: "Até o fim", es: "A muerte",
-        note: {
-          pt: "Missão de lealdade intensa onde a parceria de Jason e Lucia é colocada à prova em uma fuga explosiva.",
-          en: "An intense loyalty mission testing Jason and Lucia's bond during a desperate escape.",
-          es: "Misión intensa de lealtad que pone a prueba la unión de Jason y Lucia en una huida límite."
-        }
-      },
-      {
-        id: 74, ch: 3, tags: ["MAIN"],
-        en: "Company Property", pt: "Propriedade da Empresa", es: "Propiedad de la empresa",
-        note: {
-          pt: "Roubo de equipamentos e veículos corporativos/táticos necessários para o assalto principal do capítulo.",
-          en: "Stealing corporate/tactical gear and vehicles needed to prep for the chapter's big heist.",
-          es: "Robo de equipo y vehículos corporativos/tácticos necesarios para preparar el golpe final del capítulo."
-        }
-      },
-      {
-        id: 75, ch: 3, tags: ["MAIN"],
-        en: "The Missing Link", pt: "O elo perdido", es: "El eslabón perdido",
-        note: {
-          pt: "Recuperação de uma informação ou peça crítica que faltava para fechar os detalhes do Cartel Heist.",
-          en: "Tracking down a crucial piece of intel or hardware needed to finalize The Cartel Heist plan.",
-          es: "Conseguir una pieza clave de información o equipo que faltaba para cerrar el plan del Cartel Heist."
+          pt: "Abra a garagem da Waxman Island com o código 2404 e leve o Schafter preto até o encontro no sul da Ocean Beach. O Raul entra com os mascarados: sobreviva à perseguição de 4 estrelas, atire das janelas, pule a ponte levadiça e queime o carro no estacionamento do Redwood Suites (Molotovs no porta-malas).",
+          en: "Open the Waxman Island garage with code 2404 and drive the black Schafter to the meetup south of Ocean Beach. Raul hops in with masked men: survive the 4-star chase, shoot from the windows, jump the drawbridge and torch the car at the Redwood Suites lot (Molotovs in the trunk).",
+          es: "Abre el garaje de Waxman Island con el código 2404 y lleva el Schafter negro hasta el encuentro al sur de Ocean Beach. Raul sube con los encapuchados: sobrevive a la persecución de 4 estrellas, dispara desde las ventanas, salta el puente levadizo y quema el coche en el aparcamiento del Redwood Suites (cócteles en el maletero)."
         }
       },
       {
@@ -1324,32 +1404,149 @@
           en: "When Jason and Lucia mention checking in on Benedict Halifax, return to his Capri store before launching the chapter's final heist.",
           es: "Cuando Jason y Lucia comenten que deben ver cómo está Benedict Halifax, vuelve a su tienda en Capri antes del golpe final del capítulo."
         }
+      },      {
+        id: 135, ch: 3, tags: ["MAIN"],
+        en: "Dubious Provenance Part 3 (Speak With Evelyn)", pt: "Proveniência Duvidosa Parte 3 (Fale com a Evelyn)", es: "Procedencia dudosa Parte 3 (Habla con Evelyn)",
+        note: {
+          pt: "Final do arco do Halifax: a Evelyn manda você à casa da Maryam, em Capri — perseguição de barco e de bike até cercá-lo no pier. Escolha matar ou poupar (poupar mantém o perfil profissional). Recompensa: relógio Crowex 1972 (se aceitou a oferta dele na parte 1), ~$2.500 em joias e o Vapid '32 Hustler. As partes 2 e 3 expiram no fim do Cap. 3.",
+          en: "Halifax arc finale: Evelyn sends you to Maryam's house in Capri — boat and bike chase until you corner him at the pier. Choose to kill or spare (sparing keeps your profile professional). Reward: the 1972 Crowex watch (if you accepted his part-1 offer), about $2,500 in jewelry and the Vapid '32 Hustler. Parts 2 and 3 expire at the end of Chapter 3.",
+          es: "Final del arco de Halifax: Evelyn te manda a casa de Maryam, en Capri; persecución en barco y en bici hasta acorralarlo en el muelle. Elige matar o perdonar (perdonar mantiene el perfil profesional). Recompensa: el reloj Crowex 1972 (si aceptaste su oferta en la parte 1), unos $2.500 en joyas y el Vapid '32 Hustler. Las partes 2 y 3 expiran al final del Capítulo 3."
+        }
+      },
+
+      {
+        id: 65, ch: 3, tags: ["MAIN"],
+        en: "Caught Slipping", pt: "Flagrado escorregando", es: "Pillado en un renuncio",
+        note: {
+          pt: "Começa sozinho ao entrar no apartamento 201: dois ladrões fogem. Perca-os a pé pela obra ao lado (tiro na perna para parar sem matar) e depois vá ao Big House Storage, andar 7, unidade A726, para guardar o que recuperou.",
+          en: "Starts automatically when you enter apartment 201: two burglars flee. Chase them on foot through the construction site next door (a leg shot stops them without killing), then head to Big House Storage, floor 7, unit A726 to stash what you recovered.",
+          es: "Empieza solo al entrar en el apartamento 201: dos ladrones huyen. Persíguelos a pie por la obra de al lado (un tiro en la pierna los para sin matar) y luego ve a Big House Storage, planta 7, unidad A726, para guardar lo recuperado."
+        }
+      },
+      {
+        id: 66, ch: 3, tags: ["MAIN"],
+        en: "Crosstown Traffic", pt: "Trânsito transversal", es: "Tráfico cruzado",
+        note: {
+          pt: "Como Jason, siga os barcos de caixa da Guardia pelos caminhos de terra do rio; como a Lucia, embarque no metrô e force o integrante da gangue a ligar para os couriers. Pule de moto no barco alvo e defenda a fuga de barcos, guarda costeira e helicóptero até o Karim bloquear o rio — $3.000.",
+          en: "As Jason, tail the Guardia cash boats along the river dirt paths; as Lucia, board the metro and force the gang member to call the couriers. Jump the motorbike onto the target boat and defend the escape from boats, coast guard and helicopter until Karim blocks the river — $3,000.",
+          es: "Como Jason, sigue los barcos de caja de la Guardia por los caminos de tierra del río; como Lucia, sube al metro y fuerza al miembro de la banda a llamar a los mensajeros. Salta en moto al barco objetivo y defiende la huida de barcos, guardacostas y helicóptero hasta que Karim bloquee el río; $3.000."
+        }
+      },
+      {
+        id: 67, ch: 3, tags: ["MAIN"],
+        en: "Credit Check", pt: "Análise de crédito", es: "Comprobación de crédito",
+        note: {
+          pt: "Monte com a equipe do Raul na Vice Vinyl e assaltem 3 agências Fleeca seguidas (máscara antes de entrar; código do atendente ou bomba adesiva no cofre). O alarme do 3º banco ativa de longe: pegue o dinheiro, separe-se e perca a polícia — $6.000 e o jammer de etiquetas fica com você.",
+          en: "Meet Raul's crew at the Vice Vinyl and rob 3 Fleeca branches back to back (mask on before entry; teller's code or sticky bomb on the safe). The third alarm triggers remotely: grab the cash, split up and lose the cops — $6,000 and you keep the dye pack jammer.",
+          es: "Reúnete con la banda de Raul en Vice Vinyl y atraca 3 sucursales Fleeca seguidas (máscara antes de entrar; código del cajero o bomba adhesiva en la caja). La tercera alarma salta a distancia: coge el dinero, sepárate y pierde a la policía; $6.000 y el inhibidor de etiquetas se queda contigo."
+        }
+      },      {
+        id: 137, ch: 3, tags: ["MAIN"],
+        en: "Raul's Next Job", pt: "Próximo Emprego do Raul", es: "El próximo trabajo de Raul",
+        note: {
+          pt: "Passo de espera após o Credit Check: durma e receba os $9.000 da Valentina por BuckMe na manhã seguinte; o cartão Scope Out the Bank (Sinfrontera, Tequesta) aparece em seguida.",
+          en: "Waiting step after Credit Check: sleep and receive Valentina's $9,000 via BuckMe the next morning; the Scope Out the Bank card (Sinfrontera, Tequesta) appears right after.",
+          es: "Paso de espera tras Credit Check: duerme y recibe los $9.000 de Valentina por BuckMe a la mañana siguiente; entonces aparece la tarjeta Scope Out the Bank (Sinfrontera, Tequesta)."
+        }
+      },
+
+      {
+        id: 68, ch: 3, tags: ["MAIN"],
+        en: "Steal the Zorrusso for Randy", pt: "Roube o Zorroso para Randy", es: "Roba el Zorrusso para Randy",
+        note: {
+          pt: "Vá ao estacionamento murado do Hathaway Apartments em Ocean Beach, escale o muro e clone a chave do Zorrusso com o key_cloner (segure o analógico quando a barra ficar rosa). Não freie na fuga — o rastreador avançado chama a polícia se você reduzir; ~$21.250 + $10.000 se impecável.",
+          en: "Go to the walled garage at the Hathaway Apartments in Ocean Beach, climb the wall and clone the Zorrusso's key with the key_cloner (hold the stick when the bar turns pink). Don't slow down — the advanced tracker calls the police if you do; about $21,250 plus $10,000 for a clean delivery.",
+          es: "Ve al garaje amurallado de los Hathaway Apartments en Ocean Beach, escala el muro y clona la llave del Zorrusso con el key_cloner (mantén la barra cuando se ponga rosa). No reduzcas; el rastreador avanzado llama a la policía si lo haces; unos $21.250 más $10.000 por entregarlo impecable."
+        }
+      },
+      {
+        id: 69, ch: 3, tags: ["SIDE"],
+        en: "Vice City Side Hustles (Pilot Pete, Yasmani, Andy & Papa Audacity)", pt: "Atividades de Vice City (Pilot Pete, Yasmani, Andy & Papa Audacity)", es: "Actividades de Vice City (Pilot Pete, Yasmani, Andy y Papa Audacity)",
+        note: {
+          pt: "Pilot Pete (só no Capítulo 4, após Pool Day): 5 voos de contrabando do aeroporto Sundown, ~$92k no total e o rifle KZ-59. Yasmani: roubos a joalherias (cofres 1680, 6815, 0104) e venda do quebrado — melhor preço da cidade. Andy: 5 missões da Cellerica como a Lucia, com jato Shamal grátis no fim. Papa Audacity: 6 missões de stunt; venda os 5.000 DCTY no salto final por ~$22.500.",
+          en: "Pilot Pete (Chapter 4 only, after Pool Day): 5 smuggling flights out of Sundown airfield, roughly $92k total plus the KZ-59 rifle. Yasmani: jewelry store hits (safes 1680, 6815, 0104) and selling the goods — best fence rates in town. Andy: 5 Cellerica missions as Lucia, ending with a free Shamal jet. Papa Audacity: 6 stunt missions; sell the 5,000 DCTY on the final jump for about $22.5k.",
+          es: "Pilot Pete (solo Capítulo 4, tras Pool Day): 5 vuelos de contrabando desde el aeródromo Sundown, unos $92k en total y el rifle KZ-59. Yasmani: atracos a joyerías (cajas 1680, 6815, 0104) y venta del botín; mejor precio de la ciudad. Andy: 5 misiones de Cellerica como Lucia, con jet Shamal gratis al final. Papa Audacity: 6 misiones de acrobacias; vende los 5.000 DCTY en el último salto por unos $22.500."
+        }
+      },
+      {
+        id: 71, ch: 3, tags: ["MAIN"],
+        en: "Sinfrontera National Bank", pt: "Banco Nacional Sinfrontera", es: "Banco Nacional Sinfrontera",
+        note: {
+          pt: "Reconhecimento do alvo: entre no banco em Tequesta com o Raul e a Andrea e use o Focus para mapear as 4 câmeras e guardas do saguão. Descoberta: o cofre do andar de baixo é do cartel colombiano La Polilla Negra — o pagamento vem só no The Cartel Heist.",
+          en: "Casing the target: enter the Tequesta bank with Raul and Andrea and use Focus to map the 4 cameras and guards in the lobby. Twist: the vault floor belongs to the Colombian La Polilla Negra cartel — the payday only comes in The Cartel Heist.",
+          es: "Reconocimiento del objetivo: entra en el banco de Tequesta con Raul y Andrea y usa el Enfoque para mapear las 4 cámaras y guardias del vestíbulo. Giro: la planta del cofre pertenece al cartel colombiano La Polilla Negra; el pago llega solo en The Cartel Heist."
+        }
+      },
+      {
+        id: 72, ch: 3, tags: ["MAIN"],
+        en: "Security Expert", pt: "Especialista em Segurança", es: "Experto en seguridad",
+        note: {
+          pt: "Vá à casa da Nicole Park (Waning Sands), entre pela porta dos fundos atrás do guardia e carregue-a desmaiada para o porta-malas. Escapa dos guardas do cartel e leve-a ao encontro do Raul — ela entra na equipe e abre o cofre no assalto.",
+          en: "Go to Nicole Park's house (Waning Sands), slip in the back door behind a guard and carry her unconscious out to the trunk. Shake the cartel guards and take her to Raul's meeting point — she joins the crew and cracks the vault in the heist.",
+          es: "Ve a la casa de Nicole Park (Waning Sands), entra por la puerta trasera detrás de un guardia y llévala desmayada al maletero. Escapa de los guardias del cartel y llévala al punto de reunión de Raul; se une al equipo y abre la bóveda en el atraco."
+        }
+      },
+      {
+        id: 73, ch: 3, tags: ["MAIN"],
+        en: "Ride or Die", pt: "Até o fim", es: "A muerte",
+        note: {
+          pt: "Arrume os tênis do DWNPLY: compre na Eris por $1.580 ou derrube a sacola do revendedor para pegá-los de graça. Entregue para ele assinar, leve as chaves embora na fuga com o Bush atirando e entregue o carro na oficina de velocidade.",
+          en: "Get DWNPLY's sneakers: buy them at Eris for $1,580 or knock the reseller's bag loose for a free pair. Hand them over for a signature, lift his keys and fight your way out with Bush shooting; deliver the car to the speed shop.",
+          es: "Consigue las zapatillas de DWNPLY: cómpralas en Eris por $1.580 o haz caer la bolsa del revendedor para llevártelas gratis. Entrégaselas para que firme, llévate las llaves y escapa con Bush disparando; entrega el coche en el taller de velocidad."
+        }
+      },
+      {
+        id: 74, ch: 3, tags: ["MAIN"],
+        en: "Company Property", pt: "Propriedade da Empresa", es: "Propiedad de la empresa",
+        note: {
+          pt: "Pague a dívida do Brian com o Raul: pegue as caixas de explosivos do Pilot Pete no aeroporto e escape do ataque dos agentes IAA pelos hangares. Na fuga, a Lucia protege a carga na caçamba com LMG infinito — cada caixa salva vira carga extra no Hidden Charges; entregue tudo ao Felipe.",
+          en: "Repay Brian's favor to Raul: collect Pilot Pete's explosive crates at the airfield and fight off the IAA raid through the hangars. On the way out, Lucia guards the cargo in the truck bed with an unlimited LMG — every crate saved becomes an extra charge in Hidden Charges; deliver to Felipe.",
+          es: "Saldar el favor de Brian a Raul: recoge las cajas de explosivos de Pilot Pete en el aeródromo y escapa del ataque de los agentes IAA por los hangares. En la huida, Lucia protege la carga en la caja del camión con una LMG infinita; cada caja guardada es una carga extra en Hidden Charges; entrégaselas a Felipe."
+        }
+      },
+      {
+        id: 75, ch: 3, tags: ["MAIN"],
+        en: "The Missing Link", pt: "O elo perdido", es: "El eslabón perdido",
+        note: {
+          pt: "Capture o Monty, o homem do dinheiro do cartel, e derrube-o antes que fuja (pegue a pistola dele durante a briga). No interrogatório do Raul, pendure-o sobre a piscina de jacarés — não mergulhe de vez ou ele morre — e escolha deixá-lo em terra ou soltá-lo na água.",
+          en: "Grab Monty, the cartel's money man, and knock him out before he escapes (pick up his pistol during the fight). At Raul's interrogation, dangle him over the alligator pool — don't fully submerge him or he dies — then choose to leave him on land or drop him in.",
+          es: "Captura a Monty, el hombre del dinero del cartel, y noquéalo antes de que escape (recoge su pistola durante la pelea). En el interrogatorio de Raul, cuélgalo sobre la piscina de caimanes —no lo sumerjas del todo o muere— y elige dejarlo en tierra o soltarlo al agua."
+        }
+      },
+      {
+        id: 70, ch: 3, tags: ["SECRET"],
+        en: "Monty's 1992 Pistol", pt: "Pistola 1992 do Monty", es: "Pistola 1992 de Monty",
+        note: {
+          pt: "Pistola única do Monty: pegue-a na sala de fotos durante a luta em The Missing Link, antes de avançar — depois da missão ela não volta mais.",
+          en: "Monty's unique pistol: pick it up in the photo room during the fight in The Missing Link, before advancing — it never comes back after the mission.",
+          es: "Pistola única de Monty: recógela en la sala de fotos durante la pelea de The Missing Link, antes de avanzar; tras la misión no vuelve."
+        }
       },
       {
         id: 77, ch: 3, tags: ["MAIN"],
         en: "Safe Word", pt: "Palavra de segurança", es: "Palabra de seguridad",
         note: {
-          pt: "Infiltração com disfarce e minigame do cofre (treine bem aqui para ganhar tempo no assalto final).",
-          en: "Covert infiltration featuring the safe-cracking minigame (practice it well here to save time during the heist).",
-          es: "Infiltración encubierta con el minijuego de la caja fuerte (practícalo bien aquí para ganar tiempo en el atraco)."
+          pt: "Disfarce-se de rapaz da piscina na mansão do Gil em Peacock Estates e faça a cena do filme até conseguir entrar em casa. Pegue o controle no escritório (gaveta da mesa), amarre o cofre no guincho e fuja com ele pendurado na caminhonete; depois treine o minigame do cofre na base do Raul. Recompensa: pistola única Kalinga .50 do Gil e $1.500 do cofre de treino.",
+          en: "Pose as the pool boy at Gil's mansion in Peacock Estates and play along with the film shoot until you can slip inside. Grab the remote in the office (desk drawer), winch the safe onto the truck and escape swinging it at police cars; then practice the vault minigame at Raul's compound. Reward: Gil's unique Kalinga .50 pistol and $1,500 from the practice safe.",
+          es: "Házte pasar por el chico de la piscina en la mansión de Gil en Peacock Estates y sigue la escena de la película hasta colarte dentro. Coge el mando en la oficina (cajón del escritorio), engancha la caja fuerte al cabrestante y escapa con ella golpeando coches de policía; luego practica el minijuego de la bóveda en el campamento de Raul. Recompensa: pistola única Kalinga .50 de Gil y $1.500 de la caja de práctica.",
         }
       },
       {
         id: 78, ch: 3, tags: ["MAIN"],
         en: "Cooties", pt: "Piolhos", es: "Piojos",
         note: {
-          pt: "Missão de extração ou sabotagem em área vigiada que antecede os preparativos finais do golpe.",
-          en: "A gritty extraction/sabotage job in a tight spot leading directly into final heist preparations.",
-          es: "Encargo de extracción o sabotaje en un entorno vigilado justo antes de los últimos preparativos del golpe."
+          pt: "Grave o clipe das Dimez em Crosstown: siga a rota de carro do vídeo, tire os agressores de cima da Roxy e destrua o carro do DWNPLY na câmera (tacos e spray). Fuja da crew dele e entregue os destroços no estúdio — o Bae-Luxe's Bat vem de brinde.",
+          en: "Film the Dimez video in Crosstown: follow the scripted drive, pull the attackers off Roxy and wreck DWNPLY's car on camera (bats and spray paint). Escape his crew and deliver the wreck to the studio — Bae-Luxe's Bat comes as the reward.",
+          es: "Graba el vídeo de las Dimez en Crosstown: sigue la ruta de coche, quita a los agresores de encima de Roxy y destroza el coche de DWNPLY ante la cámara (bates y spray). Escapa de su gente y entrega los restos en el estudio; te quedas con el bate de Bae-Luxe."
         }
       },
       {
         id: 79, ch: 3, tags: ["MAIN"],
         en: "Hidden Charges", pt: "Custos ocultos", es: "Cargos ocultos",
         note: {
-          pt: "Sabotagem da rede de comunicação do cartel (exploda todas as 3 torres para maximizar o lucro no golpe).",
-          en: "Disabling cartel communications/security (detonate all 3 towers to maximize your payout in The Cartel Heist).",
-          es: "Sabotaje de comunicaciones/vigilancia del cártel (detona las 3 torres para maximizar el botín en The Cartel Heist)."
+          pt: "Coloque as cargas nas 3 torres de celular (Leste, Sul e Oeste, qualquer ordem) com o Karim e escape do cerco (o paraquedas dos telhados ajuda). Cada torre destruída estende a distração policial no The Cartel Heist — as 3 dão ~11 minutos.",
+          en: "Plant the charges on the 3 cell towers (East, South, West, any order) with Karim and escape the dragnet (a rooftop parachute helps). Each tower blown extends the police distraction in The Cartel Heist — all 3 give about 11 minutes.",
+          es: "Coloca las cargas en las 3 torres de telefonía (Este, Sur y Oeste, en cualquier orden) con Karim y escapa del operativo (el paracaídas de las azoteas ayuda). Cada torre volada alarga la distracción policial en The Cartel Heist; las 3 dan unos 11 minutos."
         }
       },
       {
@@ -1360,97 +1557,69 @@
           en: "Securing contraband/supplies for the score (grab the hidden extra red duffel bag for a +$3,500 bonus payout).",
           es: "Conseguir mercancía/suministros para el golpe (recoge la bolsa roja extra escondida para ganar +$3.500 adicionales)."
         }
+      },      {
+        id: 138, ch: 3, tags: ["MAIN"],
+        en: "Heist Planning", pt: "Planejamento do Assalto", es: "Planificación del atraco",
+        note: {
+          pt: "Guarda-chuva da preparação do assalto: fecha sozinha quando você completa Sinfrontera, Security Expert, Company Property, Safe Word, The Missing Link e Hidden Charges. Serve para acompanhar o progresso até o The Cartel Heist.",
+          en: "Heist prep umbrella: auto-completes once you finish Sinfrontera, Security Expert, Company Property, Safe Word, The Missing Link and Hidden Charges. Tracks prep progress up to The Cartel Heist.",
+          es: "Paraguas de la preparación del atraco: se completa sola al terminar Sinfrontera, Security Expert, Company Property, Safe Word, The Missing Link y Hidden Charges. Sirve para seguir el progreso hasta The Cartel Heist."
+        }
       },
+
       {
         id: 81, ch: 3, tags: ["PONR", "MAIN"],
         en: "The Cartel Heist", pt: "O Assalto ao Cartel", es: "El atraco al cártel",
         note: {
-          pt: "Clímax do Capítulo 3; ponto de não retorno que fecha o apartamento de Bayside (enigma do laptop), Halifax e Yago.",
-          en: "Chapter 3 climax; point of no return that permanently closes the Bayside apartment (laptop puzzle), Halifax's questline, and Yago's races.",
-          es: "Clímax del Capítulo 3; punto de no retorno que cierra el apartamento de Bayside (acertijo del portátil), la historia de Halifax y las carreras de Yago."
+          pt: "Ponto de não retorno do Capítulo 3 (faça save manual). Detone as torres, domine o saguão desarmando os guardas e, como a Lucia, abra a porta do subsolo e faça o minigame do cofre. Para o final Perfeito, junte as 10 pilhas de dinheiro antes do cronômetro — só assim a Nicole sobrevive.",
+          en: "Chapter 3 point of no return (manual save first). Detonate the towers, take the lobby by shooting weapons from the guards' hands, and as Lucia open the basement gate and run the vault minigame. For the Perfect ending, bag all 10 cash stacks before the timer — that's the only way Nicole survives.",
+          es: "Punto de no retorno del Capítulo 3 (partida manual primero). Detona las torres, toma el vestíbulo desarmando a los guardias y, como Lucia, abre la puerta del sótano y haz el minijuego de la bóveda. Para el final Perfecto, embolsa las 10 pilas de dinero antes del cronómetro; solo así Nicole sobrevive."
         }
       },
-
-      // ==================== CHAPTER 4 (82 - 112) ====================
+      // ==================== CHAPTER 4 ====================
       {
         id: 82, ch: 4, tags: ["MAIN"],
         en: "Ocean Beach", pt: "Praia do Oceano", es: "Ocean Beach",
         note: {
-          pt: "Mudança para a área nobre de Ocean Beach com o dinheiro do golpe, iniciando o arco de grandes negócios e alta sociedade.",
-          en: "Moving up to Ocean Beach with heist money, kicking off the high-stakes business and upper-crust arc.",
-          es: "Mudanza a la zona de Ocean Beach con el botín del golpe, iniciando el arco de grandes negocios y altas esferas."
+          pt: "Mude-se para o Y Hotel em Vice Beach: o concierge Santino apresenta a suíte 701, com guarda-roupa e roupas novas. Explore a suíte com a Lucia e pegue as duas taças na varanda — a partir daqui o Capítulo 4 gira em torno do hotel.",
+          en: "Move into the Y Hotel on Vice Beach: concierge Santino shows you to suite 701, with a wardrobe and new outfits. Explore the suite with Lucia and grab the two champagne glasses on the balcony — the chapter revolves around the hotel from here.",
+          es: "Múdate al Y Hotel en Vice Beach: el conserje Santino os lleva a la suite 701, con armario y ropa nueva. Explora la suite con Lucia y coge las dos copas en el balcón; a partir de aquí el Capítulo 4 gira en torno al hotel."
         }
       },
       {
         id: 83, ch: 4, tags: ["MAIN"],
         en: "Another Life", pt: "Outra Vida", es: "Otra vida",
         note: {
-          pt: "A dupla tenta manter uma rotina de vida luxuosa enquanto novas ameaças e interesses começam a surgir.",
-          en: "Trying to live the high life in Vice City while old baggage and new pressures start creeping in.",
-          es: "Intentando llevar una vida de lujo en Vice City mientras surgen nuevas amenazas y presiones."
+          pt: "Flashback jogável como a Lucia com o bebê Tomás: pegue o telefone, resgate-o do berço e acalme-o interagindo com os objetos da sala (suba o rádio quando pedir e dance). Missão curta, sem combate.",
+          en: "Playable flashback as Lucia with baby Tomás: grab the phone, pick him up from the crib and calm him by interacting with the room's objects (turn up the radio when prompted and dance). Short mission, no combat.",
+          es: "Flashback jugable como Lucia con el bebé Tomás: coge el teléfono, sácalo de la cuna y cálmalo interactuando con los objetos de la sala (sube la radio cuando te lo pidan y baila). Misión corta, sin combate."
+        }
+      },
+      {
+        id: 86, ch: 4, tags: ["MAIN"],
+        en: "Pool Day", pt: "Dia de piscina", es: "Día de piscina",
+        note: {
+          pt: "Pool Day no Y Hotel: aproveite o dia e converse com Eddie Acosta no bar para pegar o contato e liberar a festa perdível em Heathcliff Heights.",
+          en: "Pool Day at the Y Hotel: enjoy the day and talk to Eddie Acosta at the bar to get his number and unlock the missable Heathcliff Heights party.",
+          es: "Pool Day en el Y Hotel: aprovecha el día y habla con Eddie Acosta en la barra para conseguir su número y desbloquear la fiesta perdible en Heathcliff Heights)."
         }
       },
       {
         id: 84, ch: 4, tags: ["MAIN"],
         en: "Company Cars", pt: "Carros da empresa", es: "Coches de empresa",
         note: {
-          pt: "Preparação de frota e veículos executivos para as operações mais pesadas do Capítulo 4.",
-          en: "Setting up corporate/executive rides suited for higher-profile operations in Chapter 4.",
-          es: "Preparación de vehículos ejecutivos y de empresa para las operaciones de mayor perfil del Capítulo 4."
+          pt: "Fale com o Santino e vá à Status Auto Imports escolher um carro grátis para cada um (Baller ST-D, Carbonizzare, Comet Retro ou Kamacho). Corra de volta ao hotel — o dano aos carros não importa, só o diálogo final.",
+          en: "Talk to Santino and take the hotel car service to Status Auto Imports to pick one free car each (Baller ST-D, Carbonizzare, Comet Retro or Kamacho). Race back to the hotel — damage doesn't matter, only the closing dialogue.",
+          es: "Habla con Santino y ve en el coche del hotel a Status Auto Imports a elegir un coche gratis para cada uno (Baller ST-D, Carbonizzare, Comet Retro o Kamacho). Vuelve corriendo al hotel; el daño no importa, solo el diálogo final."
         }
       },
       {
         id: 85, ch: 4, tags: ["MAIN"],
         en: "Lawyer Up", pt: "Contrate um advogado", es: "Busca un abogado",
         note: {
-          pt: "Encontro e negociação com um advogado para blindar a dupla contra investigações e problemas legais.",
-          en: "Meeting with legal counsel to cover your tracks and navigate heat from authorities.",
-          es: "Reunión con asesoría legal para cubrir espaldas y lidiar con la presión de las autoridades."
-        }
-      },
-      {
-        id: 86, ch: 4, tags: ["MAIN"],
-        en: "Party Hard", pt: "Festa animada", es: "Fiesta a lo grande",
-        note: {
-          pt: "Evento social no Y Hotel (converse com Eddie Acosta no bar para pegar o contato e liberar a festa perdível em Heathcliff Heights).",
-          en: "High-energy event at the Y Hotel (talk to Eddie Acosta at the bar to get his number and unlock the missable Heathcliff Heights party).",
-          es: "Evento en el Y Hotel (habla con Eddie Acosta en la barra para conseguir su número y desbloquear la fiesta perdible en Heathcliff Heights)."
-        }
-      },
-      {
-        id: 87, ch: 4, tags: ["SIDE", "MISSABLE"],
-        en: "Eddie Acosta's House Party", pt: "Festa de Eddie Acosta", es: "Fiesta de Eddie Acosta",
-        note: {
-          pt: "Durante Party Hard / Pool Day, fale com Eddie no bar do Y Hotel para pegar o contato dele e desbloquear a festa em Heathcliff Heights.",
-          en: "During Party Hard / Pool Day, talk to Eddie at the Y Hotel bar to get his phone number and unlock his Heathcliff Heights party.",
-          es: "Durante Party Hard / Pool Day, habla con Eddie en el bar del Y Hotel para conseguir su teléfono y desbloquear la fiesta en Heathcliff Heights."
-        }
-      },
-      {
-        id: 88, ch: 4, tags: ["MAIN"],
-        en: "Heavy Lifting", pt: "Levantamento de peso", es: "Levantamiento pesado",
-        note: {
-          pt: "Operação de força bruta envolvendo transporte de carga pesada ou invasão armada.",
-          en: "Heavy-duty armed job involving moving bulky cargo or forcing entry against tough resistance.",
-          es: "Operación de fuerza bruta para mover carga pesada o abrirse paso frente a resistencia armada."
-        }
-      },
-      {
-        id: 89, ch: 4, tags: ["MAIN"],
-        en: "Photo/Shoot", pt: "Sessão de fotos", es: "Sesión de fotos",
-        note: {
-          pt: "Missão de vigilância ou chantagem disfarçada de sessão fotográfica que acaba em ação.",
-          en: "A surveillance/blackmail job masquerading as a photo shoot that quickly turns hot.",
-          es: "Encargo de vigilancia o chantaje disfrazado de sesión fotográfica que termina en acción."
-        }
-      },
-      {
-        id: 90, ch: 4, tags: ["MAIN"],
-        en: "Making Gainz", pt: "Obtendo ganhos", es: "Ganando músculo",
-        note: {
-          pt: "Reviravolta que separa temporariamente Jason e Lucia no mapa aberto até VCIA Takedown.",
-          en: "Turning point that temporarily separates Jason and Lucia in open-world free roam until VCIA Takedown.",
-          es: "Giro que separa temporalmente a Jason y Lucia en el mundo abierto hasta VCIA Takedown."
+          pt: "Encontre o advogado Abe Gonzalez no escritório dele em Downtown (diga à secretária Sandy que são amigos da Valentina). Ele toma o caso em troca de um favor; depois vá ao Big House Storage e pegue o hd do Raul na unidade A726.",
+          en: "Meet lawyer Abe Gonzalez at his Downtown office (tell receptionist Sandy you're friends of Valentina). He takes the case in exchange for a favor; then hit Big House Storage and grab Raul's hard drive from unit A726.",
+          es: "Encuentra al abogado Abe Gonzalez en su oficina de Downtown (dile a la secretaria Sandy que sois amigos de Valentina). Él toma el caso a cambio de un favor; luego ve a Big House Storage y recoge el disco de Raul en la unidad A726."
         }
       },
       {
@@ -1463,6 +1632,51 @@
         }
       },
       {
+        id: 88, ch: 4, tags: ["MAIN"],
+        en: "Heavy Lifting", pt: "Levantamento de peso", es: "Levantamiento pesado",
+        note: {
+          pt: "Entregue o hd ao Raul na houseboat dele e navegue até o Ajax Gym com a Lucia (troque de roupa no armário marcado e procure a mochila da Raina). À noite, siga os fisiculturistas do Kordell de carro mantendo distância (marcador branco) até o Grand Majestic.",
+          en: "Deliver the hard drive to Raul's houseboat and sail to the Ajax Gym with Lucia (change at the marked locker and check Raina's backpack). At night, tail Kordell's bodybuilders by car, keeping your distance (white marker) to the Grand Majestic.",
+          es: "Entrega el disco duro a Raul en su casa flotante y navega hasta el Ajax Gym con Lucia (cámbiate en el vestidor marcado y revisa la mochila de Raina). De noche, sigue a los fisiculturistas de Kordell en coche, manteniendo distancia (marcador blanco), hasta el Grand Majestic."
+        }
+      },      {
+        id: 142, ch: 4, tags: ["SIDE"],
+        en: "It's A Date!", pt: "É um Encontro!", es: "¡Es una cita!",
+        note: {
+          pt: "Encontro automático no Courtyard Bar (Stockyard) logo após Heavy Lifting: leve Jason E Lucia juntos, comprem uma bebida (objetivo único) e dancem se quiserem. Ganha relacionamento. Faça ANTES do Making Gainz — depois dele o casal não pode aparecer junto em público até o VCIA Takedown.",
+          en: "Auto-starts at the Courtyard Bar (Stockyard) right after Heavy Lifting: take Jason AND Lucia together, buy a drink (the only objective) and dance if you like. Raises relationship. Do it BEFORE Making Gainz — after that the couple can't appear together in public until VCIA Takedown.",
+          es: "Empieza solo en el Courtyard Bar (Stockyard) justo después de Heavy Lifting: lleva a Jason Y Lucia juntos, compren una bebida (el único objetivo) y bailen si quieren. Sube la relación. Hazlo ANTES de Making Gainz; después la pareja no puede aparecer junta en público hasta VCIA Takedown."
+        }
+      },
+
+      {
+        id: 120, ch: 4, tags: ["MAIN"],
+        en: "Party Hard", pt: "Festa animada", es: "Fiesta a lo grande",
+        note: {
+          pt: "Segurança do Andrés de León, o favor que o Abe cobrou: leve-o do VCIA até o Megamundo (pare em Little Cuba buscar a bebida dele) e, quando os revolucionários FAP sequestrarem ele, limpe o andar com a pistola silenciada e salte no helicóptero do telhado para resgatá-lo. Munição limitada e reféns no andar — use o Focus e não atire nos reféns.",
+          en: "Bodyguard duty for Andrés de León, the favor Abe called in: drive him from VCIA to Megamundo (detour through Little Cuba for his drink) and when the FAP revolutionaries grab him, clear the floor with the silenced pistol and jump onto the rooftop chopper to get him back. Limited ammo and hostages on the floor — use Focus and don't shoot the hostages.",
+          es: "Trabajo de seguridad de Andrés de León, el favor que Abe reclamó: llévalo desde el VCIA hasta Megamundo (para en Little Cuba a por su bebida) y, cuando los revolucionarios FAP lo secuestren, limpia la planta con la pistola silenciada y salta al helicóptero de la azotea para rescatarlo. Munición limitada y rehenes en la planta; usa el Enfoque y no dispares a los rehenes."
+        }
+      },
+      {
+        id: 122, ch: 4, tags: ["MAIN"],
+        en: "Pay Abe's Fee", pt: "Pague os Honorários do Abe", es: "Paga los honorarios de Abe",
+        note: {
+          pt: "Tarefa obrigatória de telefone: pague os $75.000 do Abe para a Lucretia Law Group no BuckMe (Payment Requests → Mr. Gonzalez's Fee → Buck 'Em). Sai da Checking Account — Family Savings não pode ser sacada — e você pode parcelar; a história só avança depois de quitar.",
+          en: "Mandatory phone task: pay Abe's $75,000 to the Lucretia Law Group via BuckMe (Payment Requests → Mr. Gonzalez's Fee → Buck 'Em). It comes out of Checking — Family Savings can't be withdrawn — and you can pay in installments; the story only moves on once it's fully paid.",
+          es: "Tarea obligatoria de teléfono: paga los $75.000 de Abe a la Lucretia Law Group vía BuckMe (Payment Requests → Mr. Gonzalez's Fee → Buck 'Em). Sale de la Checking Account —Family Savings no se puede retirar— y puedes pagar a plazos; la historia solo avanza al saldarlo."
+        }
+      },
+      {
+        id: 89, ch: 4, tags: ["MAIN"],
+        en: "Photo/Shoot", pt: "Sessão de fotos", es: "Sesión de fotos",
+        note: {
+          pt: "Fotografe as Dimez do helicóptero com o Dre'Quan e, quando a Cash City sequestrar ele, perca o carro em fuga: primeiro de helicóptero, depois de moto pelas rampas. Lute contra a gangue sob a autopista e recupere o Dre'Quan — $6.000 e duas variantes W-10; depois pegue a moto de brinde no objetivo Dre'Quan's Gift.",
+          en: "Photograph the Dimez from the chopper with Dre'Quan, and when Cash City grabs him, chase the getaway car — first from the helicopter, then on a bike through the ramps. Fight the gang under the freeway and recover Dre'Quan — $6,000 and two W-10 variants; then grab the free bike at the Dre'Quan's Gift objective.",
+          es: "Fotografía a las Dimez desde el helicóptero con Dre'Quan y, cuando Cash City lo secuestre, persigue el coche: primero desde el helicóptero, luego en moto por las rampas. Pelea contra la banda bajo la autopista y recupera a Dre'Quan; $6.000 y dos variantes W-10; luego coge la moto gratis en el objetivo Dre'Quan's Gift."
+        }
+      },
+      {
         id: 92, ch: 4, tags: ["SIDE", "MISSABLE"],
         en: "Felipe (Bad Driver!)", pt: "Felipe (Bad Driver!)", es: "Felipe (Bad Driver!)",
         note: {
@@ -1472,232 +1686,294 @@
         }
       },
       {
+        id: 87, ch: 4, tags: ["SIDE", "MISSABLE"],
+        en: "Eddie Acosta's House Party", pt: "Festa de Eddie Acosta", es: "Fiesta de Eddie Acosta",
+        note: {
+          pt: "Durante o Pool Day, fale com Eddie no bar do Y Hotel para pegar o contato dele e desbloquear a festa em Heathcliff Heights.",
+          en: "During Pool Day, talk to Eddie at the Y Hotel bar to get his phone number and unlock his Heathcliff Heights party.",
+          es: "Durante el Pool Day, habla con Eddie en el bar del Y Hotel para conseguir su teléfono y desbloquear la fiesta en Heathcliff Heights."
+        }
+      },
+      {
         id: 93, ch: 4, tags: ["SIDE"],
         en: "VCIA Airport Protesters", pt: "Manifestantes do Aeroporto VCIA", es: "Manifestantes del aeropuerto VCIA",
         note: {
-          pt: "Inicia uma cadeia com múltiplos Estranhos & Doidos ao sul do aeroporto para ambos os protagonistas.",
-          en: "Starts a multi-part Strangers & Freaks chain south of the airport for both protagonists.",
-          es: "Inicia una cadena con múltiples Extraños y Locos al sur del aeropuerto para ambos protagonistas."
+          pt: "Cadeia Dodos Rising: comece no protesto ao sul do VCIA (Noah) e depois no Oceanarium (Rosebud). Missões: fotografe os macacos do laboratório e solte o Clive; leve a orca para Corsair Key; sabote o site de fracking; e roube o ovo do dodo no viveiro de vidro em Emerald Springs ($5.000 ao final).",
+          en: "Dodos Rising strand: start at the protest south of VCIA (Noah), then at the Oceanarium (Rosebud). Jobs: photo the lab monkeys and free Clive; run the orca truck to Corsair Key; sabotage the fracking site; and steal the dodo egg at the glass pavilion in Emerald Springs ($5,000 at the end).",
+          es: "Cadena Dodos Rising: empieza en la protesta al sur del VCIA (Noah) y luego en el Oceanarium (Rosebud). Misiones: fotografía a los monos del laboratorio y libera a Clive; lleva la orca a Corsair Key; sabotea el sitio de fracking; y roba el huevo del dodo en el pabellón de cristal de Emerald Springs ($5.000 al final)."
         }
       },
       {
         id: 94, ch: 4, tags: ["SECRET"],
         en: "Secret Bunkers & Hurricane Weather Events", pt: "Bunkers Secretos & Eventos de Furacão", es: "Búnkeres secretos y eventos de huracán",
         note: {
-          pt: "Bunker de Freddie (libera clima de furacão no mapa) e Bunkers do Presidente Russo (armas pesadas e tanque).",
-          en: "Freddie's bunker (Retest Freddie's Defenses — unlocks dynamic hurricane weather) and the Russian President's bunkers (heavy weapons & a tank).",
-          es: "Búnker de Freddie (desbloquea clima de huracán en el mapa) y búnkeres del presidente ruso (armas pesadas y un tanque)."
+          pt: "Bunker do Freddie: invada o cercado elétrico no norte do condado de Leonard (minas e drones: use o Focus e atire nas minas) e fique durante o furacão para ganhar o Dubsta dourado e buffs — telefone ao parceiro antes, para não derrubar o relacionamento. Cadeia do Russo: códigos 010317 (bunker Sharktooth), 2975 (cofre) e 085355 (hatch da IAA).",
+          en: "Freddie's bunker: break into the electric-fenced compound in north Leonard County (mines and drones — use Focus and shoot the mines) and stay through the hurricane for the gold Dubsta and buffs — call your partner first to avoid a relationship hit. Russo chain: codes 010317 (Sharktooth bunker), 2975 (safe) and 085355 (IAA hatch).",
+          es: "Búnker de Freddie: entra en el recinto con valla eléctrica del norte del condado de Leonard (minas y drones; usa el Enfoque y dispara a las minas) y quédate durante el huracán para conseguir el Dubsta dorado y mejoras; llama primero a tu pareja para no bajar la relación. Cadena de Russo: códigos 010317 (búnker Sharktooth), 2975 (caja fuerte) y 085355 (escotilla IAA)."
         }
       },
       {
         id: 95, ch: 4, tags: ["SECRET"],
         en: "Supernatural Easter Eggs & Dr. Merle's QR Codes", pt: "Easter Eggs Sobrenaturais & QR Codes", es: "Easter Eggs sobrenaturales y códigos QR",
         note: {
-          pt: "Abduções por OVNIs (buffs permanentes), QR Codes do Dr. Merle (The Final Flush — buff de stamina) e chefe oculto (Defeat Satan).",
-          en: "UFO abductions (permanent stat buffs), Dr. Merle's QR Codes (The Final Flush — permanent stamina buff), and the hidden boss (Defeat Satan).",
-          es: "Abducciones ovni (mejoras permanentes), códigos QR del Dr. Merle (The Final Flush — mejora de resistencia) y jefe oculto (Defeat Satan)."
+          pt: "Abdução por OVNIs: à noite (após as 02h) na estrada perto do Starlet Motel, siga o rastro de roupas até a nave (não acontece toda noite). Depois do pesadelo, entre no laboratório ao sul de Hamlet com o código do sonho e ganhe buffs permanentes de Vida/Foco. The Final Flush: escaneie o QR NOFLUSHERS no banheiro de Corsair Key, responda TRUTH e encontre o Dr. Merle no Frank's Waffles (código 00-00-02).",
+          en: "UFO abduction: at night (after 2 AM) on the road near the Starlet Motel, follow the clothing trail to the craft (not every night). After the dream, enter the lab south of Hamlet with the dream code for permanent Health/Focus boosts. The Final Flush: scan the NOFLUSHERS QR in the Corsair Key restroom, reply TRUTH and meet Dr. Merle at Frank's Waffles (code 00-00-02).",
+          es: "Abducción ovni: de noche (tras las 2:00) en la carretera cerca del Starlet Motel, sigue el rastro de ropa hasta la nave (no pasa todas las noches). Tras el sueño, entra en el laboratorio al sur de Hamlet con el código del sueño y gana mejoras permanentes de Salud/Enfoque. The Final Flush: escanea el QR NOFLUSHERS en el baño de Corsair Key, responde TRUTH y encuentra al Dr. Merle en Frank's Waffles (código 00-00-02)."
         }
       },
       {
-        id: 96, ch: 4, tags: ["MAIN"],
-        en: "Watch It", pt: "Assista!", es: "¡Mira!",
+        id: 90, ch: 4, tags: ["MAIN"],
+        en: "Making Gainz", pt: "Obtendo ganhos", es: "Ganando músculo",
         note: {
-          pt: "Missão focada em vigilância ou contraespionagem para mapear movimentos de rivais ou agentes.",
-          en: "Surveillance/counter-intel mission focused on tracking targets and uncovering hidden moves.",
-          es: "Misión de vigilancia o contrainteligencia para rastrear objetivos y descubrir movimientos ocultos."
+          pt: "Treine com o Nate no Ajax Gym (supino, agachamento, levantamento e bicicleta) — aceitar os esteróides muda o corpo da Lucia para sempre. ATENÇÃO: depois desta missão, Jason e Lucia não podem aparecer juntos em público até o VCIA Takedown, só na suíte do hotel.",
+          en: "Train with Nate at the Ajax Gym (bench, squat, deadlift and exercise bike) — accepting steroids permanently changes Lucia's physique. WARNING: after this mission Jason and Lucia can't appear together in public until VCIA Takedown, only in the hotel suite.",
+          es: "Entrena con Nate en el Ajax Gym (press de banca, sentadilla, peso muerto y bicicleta); aceptar los esteroides cambia el cuerpo de Lucia para siempre. ATENCIÓN: después de esta misión Jason y Lucia no pueden aparecer juntos en público hasta VCIA Takedown, solo en la suite del hotel."
         }
       },
       {
-        id: 97, ch: 4, tags: ["MAIN"],
-        en: "Cash Injections", pt: "Injeções de dinheiro", es: "Inyecciones de dinero",
+        id: 121, ch: 4, tags: ["MAIN"],
+        en: "Blood Sweat and Gear", pt: "Sangue, Suor e Treino", es: "Sangre, Sudor y Pesas",
         note: {
-          pt: "Golpe rápido para reforçar o caixa e sustentar as operações da reta final do capítulo.",
-          en: "A quick cash grab to bolster funds and keep operations moving in the second half of Chapter 4.",
-          es: "Golpe rápido para reforzar la caja y sostener las operaciones en la segunda mitad del Capítulo 4."
-        }
-      },
-      {
-        id: 98, ch: 4, tags: ["MAIN"],
-        en: "Amateur Hour", pt: "Hora dos Amadores", es: "Hora de aficionados",
-        note: {
-          pt: "Resgate ou limpeza de um golpe mal planejado por terceiros que saiu do controle.",
-          en: "Cleaning up or rescuing a sloppy job gone sideways pulled off by amateurs.",
-          es: "Resolver o rescatar un golpe chapucero que se salió de control por culpa de aficionados."
-        }
-      },
-      {
-        id: 99, ch: 4, tags: ["MAIN"],
-        en: "Dirty Work", pt: "Trabalho sujo", es: "Trabajo sucio",
-        note: {
-          pt: "Encargo de intimidação e eliminação de pontas soltas para manter a rede sob controle.",
-          en: "Quiet intimidation and cleanup work to keep loose ends tied up.",
-          es: "Encargo de intimidación y limpieza para mantener los cabos sueltos atados."
+          pt: "Só com a Lucia: entre no Ajax Gym, vire à esquerda para a Trauma Floor (área privada do Kordell) e complete as 3 estações de treino com o time, terminando no levantamento com o Kordell no palco. Obrigatória para liberar o Amateur Hour.",
+          en: "Lucia only: enter the Ajax Gym, turn left into the Trauma Floor (Kordell's private section) and work through the 3 training stations with the crew, ending with the stage deadlift alongside Kordell. Required to unlock Amateur Hour.",
+          es: "Solo con Lucia: entra en el Ajax Gym, gira a la izquierda hacia la Trauma Floor (la zona privada de Kordell) y completa las 3 estaciones de entrenamiento con el equipo, terminando en el peso muerto del escenario junto a Kordell. Obligatoria para desbloquear Amateur Hour."
         }
       },
       {
         id: 100, ch: 4, tags: ["MAIN"],
         en: "Too Much Baggage", pt: "Bagagem demais", es: "Demasiado equipaje",
         note: {
-          pt: "Missão tensa de recuperação ou descarte de carga comprometedora sob vigilância.",
-          en: "A tense recovery or disposal run involving sensitive cargo and heavy scrutiny.",
-          es: "Traslado o recuperación tensa de carga comprometedora bajo fuerte vigilancia."
+          pt: "Reconhecimento no VCIA: ande de carrinho com o Omar e observe as caixas brancas (o marcador fica verde) para o Karim. Depois carregue as malas no avião (solte antes da zona verde do medidor) e plante o microfone no banheiro do escritório de segurança azul.",
+          en: "Airport recon: ride the baggage kart with Omar and log the white boxes (marker turns green) for Karim. Then load the bags onto the plane (release before the meter's green zone) and plant the bug in the restroom off the blue security office.",
+          es: "Reconocimiento en el VCIA: da una vuelta en el carrito con Omar y registra las cajas blancas (el marcador se pone verde) para Karim. Luego carga las maletas en el avión (suelta antes de la zona verde del medidor) y coloca el bicho en el baño de la oficina de seguridad azul."
+        }
+      },
+      {
+        id: 96, ch: 4, tags: ["MAIN"],
+        en: "Watch It", pt: "Assista!", es: "¡Mira!",
+        note: {
+          pt: "Acompanhe o Dre'Quan na cobrança do relojoeiro no estacionamento Cruda (derrube os 2 negociantes e os reforços e saia antes da polícia chegar). Depois escolha um look na Nola — ele paga — e termine no Doigt d'Or, abrindo a linha do VYB club.",
+          en: "Join Dre'Quan collecting from the watch dealer at the Cruda parking lot (take out the 2 dealers and the reinforcements, leave before police arrive). Then pick an outfit at Nola — he pays — and finish at Doigt d'Or, opening the VYB club strand.",
+          es: "Acompaña a Dre'Quan a cobrarle al relojero en el aparcamiento Cruda (derriba a los 2 vendedores y a los refuerzos y vete antes de la policía). Luego elige un look en Nola —él paga— y termina en Doigt d'Or, abriendo la línea del club VYB."
+        }
+      },
+      {
+        id: 98, ch: 4, tags: ["MAIN"],
+        en: "Amateur Hour", pt: "Hora dos Amadores", es: "Hora de aficionados",
+        note: {
+          pt: "Ajude o Cisco no Ajax Gym a cobrar do diretor Judd. Espere no banco do ponto de coleta em Washington Island, perca o Coochie Camper (estourar os pneus para mais rápido) e devolva o Cisco e o carro dele ao ginásio — $1.000.",
+          en: "Help Cisco at the Ajax Gym collect from director Judd. Wait on the bench at the Washington Island pickup, chase the Coochie Camper (shooting the tires stops it faster) and return Cisco and his car to the gym — $1,000.",
+          es: "Ayuda a Cisco en el Ajax Gym a cobrarle al director Judd. Espera en el banco del punto de recogida de Washington Island, persigue el Coochie Camper (dispara a los neumáticos para pararlo antes) y devuelve a Cisco y su coche al gimnasio; $1.000."
+        }
+      },
+      {
+        id: 97, ch: 4, tags: ["MAIN"],
+        en: "Cash Injections", pt: "Injeções de dinheiro", es: "Inyecciones de dinero",
+        note: {
+          pt: "Encontre o Nate na Muscle Beach e leve o synthol escondido no porta-malas até o beco da venda. Quando os compradores virarem hostis, proteja o Nate na briga e recupere o carro dele na fuga (atirar no motorista não para o carro — arranque-o do volante); termina no sorvete.",
+          en: "Meet Nate at Muscle Beach and drive the synthol in the trunk to the alley deal. When the buyers turn hostile, protect Nate in the brawl and get his car back in the chase (shooting the driver won't stop him — pull him out); ends with ice cream.",
+          es: "Encuentra a Nate en Muscle Beach y lleva el synthol en el maletero al callejón del trato. Cuando los compradores se vuelvan hostiles, protege a Nate en la pelea y recupera su coche en la persecución (disparar al conductor no lo para; sácale del volante); termina en helados."
+        }
+      },
+      {
+        id: 99, ch: 4, tags: ["MAIN"],
+        en: "Dirty Work", pt: "Trabalho sujo", es: "Trabajo sucio",
+        note: {
+          pt: "Chantageie a Raina no Velvet Palm Motel: posicione a Lucia nos contêineres e, como Jason, finja contratá-la até ela abrir a janela para a foto. Depois escolha: aguentar a luta (economiza Stamina) ou dizer a palavra-segura Anaconda (gasta Stamina).",
+          en: "Blackmail Raina at the Velvet Palm Motel: position Lucia on the containers and, as Jason, pretend to hire her until she opens the window for the photo. Then choose: resist the wrestling (saves Stamina) or use the safe word Anaconda (drains it).",
+          es: "Chantajea a Raina en el Velvet Palm Motel: coloca a Lucia en los contenedores y, como Jason, finge contratarla hasta que abra la ventana para la foto. Luego elige: aguantar la lucha (ahorra Vigor) o decir la palabra clave Anaconda (la gasta)."
         }
       },
       {
         id: 101, ch: 4, tags: ["MAIN"],
         en: "Adventures in Babysitting", pt: "Aventuras como babá", es: "Aventuras de niñera",
         note: {
-          pt: "Escolta problemática de um contato ou informante que cria situações imprevisíveis.",
-          en: "Babysitting/escorting a troublesome contact or informant who keeps drawing trouble.",
-          es: "Escoltar o vigilar a un contacto problemático que no deja de meterse en líos."
+          pt: "Segurança do Andrés de León no The Vault: sirva bebidas, tire fotos e resolva as encrencas dele. Quando ele sumir, pegue o pacote de droga no carro do beco e lute para fora (LMG pelo teto), escolte-o até o helicóptero e defenda a aeronave até a casa dele.",
+          en: "Be Andrés de León's handler at The Vault: serve drinks, take photos and clean up his messes. When he vanishes, grab the drug package from the alley car and fight out (LMG through the roof), escort him to the chopper and defend it all the way to his house.",
+          es: "Haz de niñero de Andrés de León en The Vault: sirve bebidas, haz fotos y límpiale los líos. Cuando desaparezca, coge el paquete de droga del coche del callejón y pelea para salir (LMG por el tejado), escolta hasta el helicóptero y defiéndelo hasta su casa."
         }
       },
       {
         id: 102, ch: 4, tags: ["MAIN"],
         en: "Fresh Evidence", pt: "Novas Evidências", es: "Nuevas pruebas",
         note: {
-          pt: "Invasão para recuperar, destruir ou alterar provas recém-obtidas contra o grupo.",
-          en: "Breaking in to recover, wipe, or tamper with newly gathered evidence against you.",
-          es: "Infiltración para recuperar, borrar o alterar pruebas recién obtenidas contra el grupo."
-        }
-      },
-      {
-        id: 103, ch: 4, tags: ["MAIN"],
-        en: "Power Play", pt: "Jogo de Poder", es: "Juego de poder",
-        note: {
-          pt: "Confronto direto para tomar controle de um ativo importante (encerra a missão perdível de Felipe se não feita antes).",
-          en: "Direct power struggle over a major asset (locks out Felipe's missable side quest if not completed beforehand).",
-          es: "Enfrentamiento directo por un activo clave (cierra la misión perdible de Felipe si no se hizo antes)."
+          pt: "Invada a mansão do Dante Fresh em Starfish Island à noite: derrube o guardia, esconda o corpo, evite o tigre nos corredores e distraia-o com carne crua. No cofre do porão, ganhe o pedra-papel-tesoura do Dre'Quan, escolha o objeto certo (símbolo de microfone) e copie os arquivos do Royce Jones.",
+          en: "Break into Dante Fresh's Starfish Island mansion at night: knock out and hide the guard, avoid the tiger in the hallways and lure it with raw meat. In the basement vault, beat Dre'Quan at rock-paper-scissors, pick the right object (microphone symbol) and copy the Royce Jones files.",
+          es: "Entra de noche en la mansión de Dante Fresh en Starfish Island: noquea y esconde al guardia, evita al tigre de los pasillos y atraelo con carne cruda. En la bóveda del sótano, gana al piedra-papel-tijera con Dre'Quan, elige el objeto correcto (símbolo de micrófono) y copia los archivos de Royce Jones."
         }
       },
       {
         id: 104, ch: 4, tags: ["MAIN"],
         en: "Child's Play", pt: "Brincadeira de Criança", es: "Juego de niños",
         note: {
-          pt: "Operação que parece simples no papel, mas exige precisão e adaptação quando o plano muda.",
-          en: "A deceptively tricky operation that rewards precision and quick adaptation when plans shift.",
-          es: "Operación que parece sencilla pero exige precisión y rápida adaptación cuando cambia el plan."
+          pt: "Resgate o Rafa do cativeiro na pedreira ao sul do VCIA: a Lucia o localiza com binóculos e entra furtiva de pistola silenciada, enquanto o Jason cobre o Andrés no tiroteio. Fuga de forklift, perseguição de carro e trem — $30.000; parece urgente no mapa, mas não é (só não passe do Power Play).",
+          en: "Rescue Rafa from the quarry south of VCIA: Lucia spots him with binoculars and infiltrates with a silenced pistol while Jason covers Andrés in the firefight. Forklift getaway, car and train chase — $30,000; it looks timed on the map but isn't (just don't pass Power Play).",
+          es: "Rescata a Rafa de la cantera al sur del VCIA: Lucia lo localiza con binoculares y se infiltra con pistola silenciada mientras Jason cubre a Andrés en el tiroteo. Huida con carretilla, persecución en coche y tren; $30.000. Parece urgente en el mapa, pero no lo es (solo no pases de Power Play)."
         }
       },
       {
-        id: 105, ch: 4, tags: ["MAIN"],
-        en: "Headliners", pt: "Principais atrações", es: "Estrellas principales",
+        id: 103, ch: 4, tags: ["MAIN"],
+        en: "Power Play", pt: "Jogo de Poder", es: "Juego de poder",
         note: {
-          pt: "Ação ou infiltração em meio a um grande evento/espetáculo em Vice City.",
-          en: "Operating amid a major Vice City event/spotlight where high visibility raises the stakes.",
-          es: "Operación en medio de un gran evento en Vice City donde la alta exposición eleva el riesgo."
+          pt: "Ajude o Kordell em Salton: como Jason, infiltre-se no galpão e fotografe os planos do assalto no quadro; como a Lucia, bloqueie a rua com cones e cubra o time enquanto derrubam o carro-forte. Fuga a pé pela autopista e depois de carro perdendo a polícia — $40.000.",
+          en: "Help Kordell in Salton: as Jason sneak into the warehouse and photograph the heist plans on the whiteboard; as Lucia block the road with cones and cover the crew while they tip the armored truck. Foot escape over the freeway, then a car chase — $40,000.",
+          es: "Ayuda a Kordell en Salton: como Jason, infíltrate en el almacén y fotografía los planes del atraco en la pizarra; como Lucia, bloquea la calle con conos y cubre al equipo mientras vuelcan el blindado. Huida a pie por la autopista y luego en coche; $40.000."
         }
       },
       {
         id: 106, ch: 4, tags: ["MAIN"],
         en: "Close Surveillance", pt: "Vigilância rigorosa", es: "Vigilancia estrecha",
         note: {
-          pt: "Rastreamento furtivo de agentes ou alvos ligados à VCIA para mapear suas rotas e instalações.",
-          en: "Shadowing VCIA operatives/targets closely to map their routines and facilities.",
-          es: "Seguimiento discreto de agentes u objetivos vinculados a la VCIA para mapear sus rutas e instalaciones."
+          pt: "Pilote o drone de espionagem do Karim no estacionamento da Ocean Beach: ache os fisiculturistas no telhado do The Calique e siga o carro do Cisco. Depois plante 5–6 câmeras no apartamento do Omar sem encher o indicador de atenção e saia voando quando o áudio vazar.",
+          en: "Fly Karim's spy drone from the Ocean Beach parking garage: spot the bodybuilders on The Calique's roof and tail Cisco's car. Then place 5–6 cameras around Omar's apartment without filling his awareness bar and fly the drone out when the audio leaks.",
+          es: "Pilota el dron de espionaje de Karim desde el aparcamiento de Ocean Beach: localiza a los fisiculturistas en la azotea de The Calique y sigue el coche de Cisco. Luego coloca 5–6 cámaras en el apartamento de Omar sin llenar su indicador de atención y saca el dron cuando se filtre el audio."
         }
       },
       {
         id: 107, ch: 4, tags: ["MAIN"],
         en: "Delivery Method", pt: "Método de entrega", es: "Método de entrega",
         note: {
-          pt: "Preparação e execução de um transporte ou carga tática voltada ao confronto com a VCIA.",
-          en: "Setting up a specific delivery/insertion method to hit VCIA targets.",
-          es: "Preparación y ejecución de un método de entrega/inserción para golpear a la VCIA."
+          pt: "Infiltração no VCIA: chegue de bike de entregas à portaria de segurança e plugue o pen drive no computador da recepção quando ela sair. Acione o alarme de incêndio para evacuar, suba ao Departamento de Segurança e hackeie o banco de dados para liberar a ficha da Lucia no dia do assalto.",
+          en: "Airport infiltration: ride the delivery bike to the security gate and plug the flash drive into the receptionist's computer when she leaves. Pull the fire alarm to evacuate, head upstairs to the Airport Security Department and hack the database so Lucia clears screening on heist day.",
+          es: "Infiltración en el VCIA: llega en moto de reparto a la puerta de seguridad y conecta el USB en el ordenador de recepción cuando ella salga. Activa la alarma de incendios para evacuar, sube al Departamento de Seguridad del Aeropuerto y hackea la base de datos para que Lucia pase el control el día del atraco."
         }
       },
       {
         id: 108, ch: 4, tags: ["MAIN"],
         en: "Team Building", pt: "Formação de Equipes", es: "Trabajo en equipo",
         note: {
-          pt: "Alinhamento final dos aliados e papéis antes da ofensiva maior contra a VCIA.",
-          en: "Bringing allies together and syncing roles ahead of the major push against the VCIA.",
-          es: "Reunión y coordinación de aliados y roles antes de la ofensiva principal contra la VCIA."
+          pt: "Vá com a Lucia ao galpão do Kordell e vença a rinha clandestina (bloqueie e esquive; ele entra na luta contra o terceiro). Depois siga para o Riverbank Waterside Bar — o Raul aparece e a cobertura dela segura.",
+          en: "Go with Lucia to Kordell's warehouse and win the underground fight (block and dodge; he joins in against the third). Then follow him to the Riverbank Waterside Bar — Raul shows up and her cover holds.",
+          es: "Ve con Lucia al almacén de Kordell y gana la pelea clandestina (bloquea y esquiva; él se une contra el tercero). Luego síguelo al Riverbank Waterside Bar; aparece Raul y su tapadera se mantiene."
         }
       },
       {
         id: 109, ch: 4, tags: ["MAIN"],
         en: "Fully Catered", pt: "Serviço de alimentação completo", es: "Servicio completo",
         note: {
-          pt: "Última missão de logística e preparação posicionando recursos para o assalto à VCIA.",
-          en: "Final prep and staging mission locking in gear and position before VCIA Takedown.",
-          es: "Última misión de logística y preparativos para dejar todo listo antes de VCIA Takedown."
+          pt: "Roube o caminhão de catering Plane & Simple no VCIA (rota quieta: pelo telhado, quebre a porta com o Slim Jim) e entregue em Rockridge. Na sala de planejamento, encha as malas com o dinheiro falso para trocar pelo real no dia do assalto.",
+          en: "Steal the Plane & Simple catering truck at VCIA (quiet route: over the roof, Slim Jim the door) and deliver it in Rockridge. At the planning room, fill the bags with the fake cash to swap for the real thing on heist day.",
+          es: "Roba el camión de catering Plane & Simple en el VCIA (ruta tranquila: por el tejado, abre la puerta con el Slim Jim) y entrégalo en Rockridge. En la sala de planes, llena las bolsas con el dinero falso para cambiarlo por el real el día del atraco."
+        }
+      },
+      {
+        id: 105, ch: 4, tags: ["MAIN"],
+        en: "Headliners", pt: "Principais atrações", es: "Estrellas principales",
+        note: {
+          pt: "Lançamento do Club VYB: distribua as 3 mesas VIP pelo valor de OFFER/FOLLOWERS, escolha quem sai para a Sexyy Red e cuide do camarote do KD. Quando a DWNPLY invadir o palco, derrube-a e roube as manoplas do grandalhão do andar de cima — até ~$50.000 conforme as escolhas.",
+          en: "VYB club launch: assign the 3 VIP tables by OFFER/FOLLOWERS value, pick who gets cut for Sexyy Red and tend to KD's booth. When DWNPLY storms the stage, drop her and take the brass knuckles off the big guy upstairs — up to about $50,000 depending on choices.",
+          es: "Lanzamiento del Club VYB: reparte las 3 mesas VIP según el valor de OFFER/FOLLOWERS, elige a quién echas para Sexyy Red y atiende el palco de KD. Cuando DWNPLY invada el escenario, tírala y quita los nudillos de metal al grandote de arriba; hasta unos $50.000 según las elecciones."
         }
       },
       {
         id: 110, ch: 4, tags: ["PONR", "MAIN"],
         en: "VCIA Takedown", pt: "Desmantelamento da VCIA", es: "Desmantelamiento de la VCIA",
         note: {
-          pt: "Ataque em grande escala que reúne Jason e Lucia e fecha permanentemente a área da Ajax Gym.",
-          en: "Major assault that reunites Jason and Lucia and permanently closes off the Ajax Gym area.",
-          es: "Asalto a gran escala que reúne a Jason y Lucia y cierra permanentemente la zona de Ajax Gym."
+          pt: "Assalto ao aeroporto: a Lucia entra com o disfarce de sommelier do Nate, abre o cofre com os dois botões e enche as malas; o Jason planta o terminal no telhado (cronômetro de 5 min) e carrega o avião. Escolha matar ou poupar o Omar (perfil criminal) e pegue a LMG-6 do Francisco no chão — $250.000.",
+          en: "Airport heist: Lucia walks in with Nate's sommelier cover, opens the vault with the two buttons and bags the cash; Jason plants the rooftop terminal (5-minute timer) and loads the plane. Kill or spare Omar (criminal profile) and pick up Francisco's LMG-6 on the tarmac — $250,000.",
+          es: "Atraco al aeropuerto: Lucia entra con la tapadera de sumiller de Nate, abre la bóveda con los dos botones y embolsa el dinero; Jason coloca el terminal en la azotea (cronómetro de 5 min) y carga el avión. Mata o perdona a Omar (perfil criminal) y recoge la LMG-6 de Francisco en la pista; $250.000."
+        }
+      },      {
+        id: 143, ch: 4, tags: ["SIDE"],
+        en: "That's Where The Money Is...", pt: "É Aí Que Está o Dinheiro...", es: "Ahí está el dinero...",
+        note: {
+          pt: "Serviço do Yasmani liberado após o VCIA Takedown: espere na janela do Cafe Orquidea (Ocean Beach), siga o carro-forte de longe e entre no banco atrás do segurança. Vire a porta do cofre com explosivo, encha as malas de cédulas marcadas (passe a cheia para o parceiro) e fuja pela frente com 4 estrelas — até ~$80.000 e os 8 grandes assaltos a cofres liberados.",
+          en: "Yasmani job unlocked after VCIA Takedown: wait at the Cafe Orquidea window (Ocean Beach), tail the security van at a distance and follow the guard into the bank. Blow the vault doorway, fill the bags with marked bills (pass the full one to your partner) and fight out the front with a 4-star wanted — up to about $80,000 and it unlocks the 8 large bank vault robberies.",
+          es: "Trabajo de Yasmani desbloqueado tras VCIA Takedown: espera en la ventana del Cafe Orquidea (Ocean Beach), sigue el blindado a distancia y entra en el banco detrás del guardia. Revienta la puerta de la bóveda, llena las bolsas de billetes marcados (pasa la llena a tu pareja) y sal por delante con 4 estrellas; hasta unos $80.000 y desbloquea los 8 grandes atracos a bóvedas."
         }
       },
+
       {
         id: 111, ch: 4, tags: ["PONR", "MAIN"],
         en: "Sunset", pt: "Pôr do sol", es: "Atardecer",
         note: {
-          pt: "Reviravolta dramática que trava o mundo aberto até o meio do Capítulo 5 e encerra pendências temporizadas do Capítulo 4.",
-          en: "Dramatic turning point that locks open-world free roam until mid-Chapter 5 and expires remaining Chapter 4 timed side jobs.",
-          es: "Giro dramático que bloquea el mundo abierto hasta la mitad del Capítulo 5 y cierra las tareas cronometradas del Capítulo 4."
+          pt: "Ponto de não retorno — o mundo aberto fica travado até o meio do Capítulo 5. Pegue a carta na recepção do Y Hotel e lute na doca do Raul: ele está torturado e a Valentina o entregou. Escolha matar ou poupar o Raul e defenda o barco na fuga com munição limitada (troque de personagem quando acabar).",
+          en: "Point of no return — free roam locks until mid Chapter 5. Pick up the note at the Y Hotel front desk and fight it out on Raul's dock: he's been tortured and Valentina sold him out. Kill or spare Raul and defend the getaway boat with limited ammo (swap characters when it runs dry).",
+          es: "Punto de no retorno; el mundo abierto se bloquea hasta mediados del Capítulo 5. Recoge la nota en recepción del Y Hotel y pelea en el muelle de Raul: está torturado y Valentina lo vendió. Mata o perdona a Raul y defiende la lancha de huida con munición limitada (cambia de personaje al acabarse)."
         }
       },
       {
         id: 112, ch: 4, tags: ["MAIN"],
         en: "Starting From Zero", pt: "Começando do Zero", es: "Empezando de cero",
         note: {
-          pt: "Transição tensa após o colapso do plano anterior, empurrando a dupla diretamente para o Ato Final.",
-          en: "Grim regrouping after things fall apart, leading straight into the final act.",
-          es: "Reagrupamiento tenso tras el revés anterior, empujando a la pareja directamente al Acto Final."
+          pt: "Escape do ferro-velho e encontre a Andrea no Aqua Stadium sem ser reconhecido (roupas novas ajudam; se te flagrarem, ela foge e larga o hd). Pegue a estátua no Big House Storage e siga o convite do Mattia até o penthouse do Giorgio Gallo — atirar no Mattia ali é só um teste, sem efeito.",
+          en: "Get out of the junkyard and meet Andrea at the Aqua Stadium without being recognized (new outfits help; get spotted and she bolts, dropping the hard drive). Grab the statue at Big House Storage and follow Mattia's invite to Giorgio Gallo's penthouse — shooting Mattia there is just a test, no effect.",
+          es: "Sal del desguace y encuentra a Andrea en el Aqua Stadium sin que te reconozcan (la ropa nueva ayuda; si te ven, ella huye y suelta el disco). Recoge la estatua en Big House Storage y sigue la invitación de Mattia al ático de Giorgio Gallo; disparar a Mattia allí es solo una prueba, sin efecto."
         }
       },
-
-      // ==================== CHAPTER 5 (113 - 119) ====================
+      // ==================== CHAPTER 5 ====================
       {
         id: 113, ch: 5, tags: ["MAIN"],
         en: "Bird in the Hand", pt: "Pássaro na mão", es: "Pájaro en mano",
         note: {
-          pt: "Primeira investida desesperada do Ato Final para recuperar margem de manobra contra os antagonistas.",
-          en: "Opening push of the finale aimed at securing leverage while options are shrinking.",
-          es: "Primera maniobra del acto final para recuperar margen de acción frente a los antagonistas."
+          pt: "Roubo na base da Guarda Costeira (Mile Zero Air Station): o Jason leva o helicóptero e a Lucia marca os 6 alvos com binóculos. Salto de paraquedas no barco do Kevin, entrada pelo esgoto de noite e, no hangar, abra as portas e derrube os 2 jatos com o lança-foguetes (caixa vermelha = travado).",
+          en: "Coast Guard base raid (Mile Zero Air Station): Jason flies the chopper while Lucia tags the 6 targets with binoculars. Skydive onto Kevin's boat, sneak in through the night sewer, then open the hangar doors and shoot down the 2 jets with the rocket launcher (red lock box).",
+          es: "Asalto a la base de la Guarda Costera (Mile Zero Air Station): Jason pilota el helicóptero mientras Lucia marca los 6 objetivos con binoculares. Salta en paracaídas al barco de Kevin, entra por el alcantarillado de noche y, en el hangar, abre las puertas y derriba los 2 jets con el lanzacohetes (caja roja = bloqueo)."
         }
       },
       {
         id: 114, ch: 5, tags: ["MAIN"],
         en: "Taking Liberties", pt: "Aproveitando-se das liberdades", es: "Tomándose libertades",
         note: {
-          pt: "Ação direta e sem concessões para romper o cerco e avançar no desfecho.",
-          en: "All-out action breaking through opposition to push toward the endgame.",
-          es: "Acción directa y sin concesiones para romper el cerco y avanzar hacia el desenlace."
+          pt: "Missão só de conversa no penthouse: siga o Giorgio até o spa e depois ao escritório. O visitante é o Niko Bellic (cama do GTA IV) e exige recuperar as 20 toneladas apreendidas e parar a remessa rival — preparação direta para Doggie Bag e VC Baby.",
+          en: "Talk-only mission in the penthouse: follow Giorgio to the spa and then the office. The visitor is Niko Bellic (GTA IV cameo) demanding the seized 20 tons back and the rival shipment stopped — straight setup for Doggie Bag and VC Baby.",
+          es: "Misión solo de conversación en el ático: sigue a Giorgio al spa y luego al despacho. El visitante es Niko Bellic (cameo de GTA IV) y exige recuperar las 20 toneladas incautadas y parar el envío rival; prepara Doggie Bag y VC Baby."
         }
       },
       {
         id: 115, ch: 5, tags: ["MAIN"],
         en: "Doggie Bag", pt: "Sacola para cachorro", es: "Bolsa para llevar",
         note: {
-          pt: "Missão curta e tensa de coleta/extração na reta final da campanha.",
-          en: "A tight, high-tension pickup/extraction beat in the final stretch.",
-          es: "Encargo breve y tenso de recogida/extracción en la recta final de la historia."
+          pt: "Sequestre o Rocco, o cão farejador da Guarda Costeira, no cruzeiro atracado: entre pela garagem do pier, abra a porta azul com o Snap Gun e suba ao convés superior. Dê o biscoito drogado, espere ele desmaiar e carregue até a zona de extração no canto sudeste — fuga de helicóptero.",
+          en: "Steal Rocco, the Coast Guard sniffer dog, from the docked cruise ship: slip in through the pier garage, Snap Gun the blue storage door and climb to the top deck. Feed him the drugged biscuit, wait until he's out and carry him to the extraction zone at the southeast end — helicopter out.",
+          es: "Secuestra a Rocco, el perro rastreador de la Guarda Costera, en el crucero atracado: entra por el garaje del muelle, abre la puerta azul con el Snap Gun y sube a la cubierta superior. Dale la galleta drogada, espera a que se quede dormido y llévalo a la zona de extracción del sureste; huida en helicóptero."
         }
       },
       {
         id: 116, ch: 5, tags: ["MAIN"],
         en: "VC Baby", pt: "VC Baby", es: "VC Baby",
         note: {
-          pt: "Clímax explosivo em Vice City resumindo o custo e a escala da trajetória de Jason e Lucia.",
-          en: "Explosive Vice City climax capturing the scale and cost of Jason and Lucia's run.",
-          es: "Clímax explosivo en Vice City que resume el coste y la escala del recorrido de Jason y Lucia."
+          pt: "A Kat entra em trabalho de parto no penthouse: ajude o Mattia (roube o key fob do Dardan, pegue um carro no elevador de veículos e chegue ao hospital antes do cronômetro) ou recuse. Ajudar rende reconciliação e cena extra nos créditos; recusar faz ele pular da varanda.",
+          en: "Kat goes into labor in the penthouse: help Mattia (steal Dardan's key fob, take a car down the vehicle elevator and beat the timer to the hospital) or refuse. Helping earns a reconciliation and an extra credits scene; refusing makes him jump off the balcony.",
+          es: "Kat entra en trabajo de parto en el ático: ayuda a Mattia (roba el llavero de Dardan, baja en el ascensor de coches y llega al hospital antes del cronómetro) o recházalo. Ayudar da reconciliación y una escena extra en los créditos; negarse hace que salte del balcón."
         }
       },
       {
         id: 117, ch: 5, tags: ["MAIN"],
         en: "Operation Savage Glory", pt: "Operação Glória Selvagem", es: "Operación Gloria Salvaje",
         note: {
-          pt: "Grande operação final que reabre o mundo aberto pela última vez antes da missão de decisão.",
-          en: "Major final operation that reopens open-world exploration one last time before the finale.",
-          es: "Gran operación final que reabre el mundo abierto por última vez antes del desenlace."
+          pt: "Grande operação final: a Lucia planta cargas na ponte e nas docas (minigames do Cut-off Tool e do drill) e o Jason limpa o navio cargueiro com sniper de munição infinita e o farejador do Rocco. Voe os contêineres, escolte o caminhão e force a saída — $50.000, penthouse Pegassi e o mundo aberto reabre antes da missão final.",
+          en: "Big final operation: Lucia plants charges on the bridge and docks (Cut-off Tool and drill minigames) while Jason clears the cargo ship with an infinite-ammo sniper and Rocco's nose. Blow the containers, escort the truck and break out — $50,000, the Pegassi penthouse and free roam reopens before the last mission.",
+          es: "Gran operación final: Lucia coloca cargas en el puente y los muelles (minijuegos de Cortadora y taladro) mientras Jason limpia el carguero con un francotirador de munición infinita y el olfato de Rocco. Vuela los contenedores, escolta el camión y sal de allí; $50.000, ático Pegassi y el mundo abierto se reabre antes de la misión final."
+        }
+      },      {
+        id: 144, ch: 5, tags: ["MAIN"],
+        en: "Honest Abe", pt: "Honest Abe", es: "Honest Abe",
+        note: {
+          pt: "Tarefa que dispara sozinha ao sair do penthouse do Giorgio: reunião com o Abe, que oferece o indulto total e o regresso do Tomás — e avisa: dinheiro na Checking some quando o negócio fechar, só a Family Savings está protegida. Ao sair, chega o texto com a taxa de $150.000.",
+          en: "Auto-starts when you leave Giorgio's penthouse: meet Abe, who offers a full pardon and Tommy back — and warns that Checking money is lost once the deal closes, only Family Savings is safe. The text with the $150,000 fee arrives as you leave.",
+          es: "Se activa al salir del ático de Giorgio: reunión con Abe, que ofrece el indulto total y el regreso de Tommy; avisa que el dinero de Checking se pierde al cerrar el trato, solo Family Savings está a salvo. Al salir llega el mensaje con la tarifa de $150.000."
         }
       },
+      {
+        id: 145, ch: 5, tags: ["MAIN"],
+        en: "Pay Abe's Fee (Chapter 5)", pt: "Pague os Honorários do Abe (Cap. 5)", es: "Paga los honorarios de Abe (Cap. 5)",
+        note: {
+          pt: "A segunda taxa do Abe: $150.000 para a Lucretia Law Group pelo BuckMe (Payment Requests → Mr. Gonzalez's Fee). Só a Checking serve. Pagar sozinho não inicia o final — o aviso Meet Abe é o que trava a Protective Custody (recuse para continuar explorando).",
+          en: "Abe's second fee: $150,000 to the Lucretia Law Group via BuckMe (Payment Requests → Mr. Gonzalez's Fee). Checking only. Paying alone doesn't start the finale — the Meet Abe prompt is what locks you into Protective Custody (decline it to keep exploring).",
+          es: "La segunda tarifa de Abe: $150.000 a la Lucretia Law Group vía BuckMe (Payment Requests → Mr. Gonzalez's Fee). Solo sirve Checking. Pagar por sí solo no inicia el final; el aviso Meet Abe es lo que te mete en Protective Custody (recházalo para seguir explorando)."
+        }
+      },
+      {
+        id: 146, ch: 5, tags: ["PONR", "MAIN"],
+        en: "Unfinished Business", pt: "Assuntos Pendentes", es: "Asuntos pendientes",
+        note: {
+          pt: "Última janela de mundo aberto antes dos créditos: quite a taxa do Abe, junte o que puder na Family Savings (meta de $2.000.000 para o melhor final — a Checking é perdida) e faça um save manual separado. Depois disso é ir ao escritório do Abe.",
+          en: "Last open-world window before the credits: pay Abe's fee, move whatever you can into Family Savings ($2,000,000 target for the best ending — Checking is lost) and make a separate manual save. After that, head to Abe's office.",
+          es: "Última ventana de mundo abierto antes de los créditos: paga la tarifa de Abe, mueve todo lo posible a Family Savings (meta de $2.000.000 para el mejor final; Checking se pierde) y haz una partida manual aparte. Después, ve a la oficina de Abe."
+        }
+      },
+
       {
         id: 118, ch: 5, tags: ["PONR", "MAIN"],
         en: "Protective Custody", pt: "Custódia Protetora", es: "Custodia protectora",
@@ -1711,28 +1987,32 @@
         id: 119, ch: 5, tags: ["MAIN"],
         en: "The End of the Road", pt: "Fim da Estrada", es: "El final del camino",
         note: {
-          pt: "Após os créditos, o jogo retorna para antes da decisão final, permitindo testar outros finais e fechar os colecionáveis de 100% (18 pontos de meditação, cartas de Vice City, flamingos e assaltos).",
-          en: "After the credits, the game places you right before the final choice so you can experience alternate endings and finish 100% collectibles (18 meditation spots, Vice City cards, flamingos, and robberies).",
-          es: "Tras los créditos, el juego regresa justo antes de la decisión final, permitiéndote probar otros finales y completar los coleccionables del 100% (18 puntos de meditación, cartas de Vice City, flamencos y atracos)."
+          pt: "Após os créditos, o jogo volta para antes do aviso Meet Abe (início da Protective Custody) e mantém o marcador do final no mapa — refaça a missão para testar outros finais e feche os 100% (18 pontos de meditação, cartas de Vice City, flamingos e assaltos).",
+          en: "After the credits the game rewinds to before the Meet Abe prompt (Protective Custody) and keeps the finale marker on the map — replay it to test other endings and finish 100% (18 meditation spots, Vice City cards, flamingos, robberies).",
+          es: "Tras los créditos, el juego retrocede hasta antes del aviso Meet Abe (inicio de Custodia Protectora) y deja el marcador del final en el mapa; repite la misión para probar otros finales y completa el 100% (18 puntos de meditación, cartas de Vice City, flamencos y atracos)."
         }
       }
     ];
+    const ITEM_ORDER = new Map(ROADMAP_ITEMS.map((it, idx) => [it.id, idx + 1]));
 
     // =========================================================================
     // 4. STATE, I18N REGION DETECTION & STORAGE (GITHUB PAGES SAFE)
     // =========================================================================
     const STORAGE_PROGRESS_KEY = "gta6_roadmap_progress_v1";
     const STORAGE_LANG_KEY = "gta6_roadmap_lang_v1";
+    const STORAGE_MODE_KEY = "gta6_roadmap_mode_v1";
 
     let state = {
       lang: "en",
       completed: new Set(),
-      collapsedChapters: new Set(),
+      collapsedChapters: new Set(CHAPTERS.map(c => c.id)),
       chapterFilter: "all",
       tagFilter: "ALL",
       statusFilter: "all",
       hideCompleted: false,
-      searchQuery: ""
+      searchQuery: "",
+      spoilerMode: false,
+      spoilerIndex: 0
     };
 
     function detectInitialLanguage() {
@@ -1760,7 +2040,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
-            state.completed = new Set(parsed.map(Number).filter(n => n >= 1 && n <= 119));
+            state.completed = new Set(parsed.map(Number).filter(n => ITEM_ORDER.has(n)));
           }
         }
       } catch (e) {
@@ -1815,6 +2095,7 @@
       document.getElementById("uiBtnExport").textContent = t.btnExport;
       document.getElementById("uiBtnImport").textContent = t.btnImport;
       document.getElementById("uiBtnReset").textContent = t.btnReset;
+      document.getElementById("uiBtnSpoiler").textContent = t.btnSpoiler;
       document.getElementById("uiWarningBanner").innerHTML = t.warningBanner;
       document.getElementById("uiProgressLabel").textContent = t.progressLabel;
 
@@ -1919,7 +2200,7 @@
       const nextItem = ROADMAP_ITEMS.find(i => !state.completed.has(i.id));
       const nextBadge = document.getElementById("nextUpBadge");
       if (nextItem) {
-        const num = String(nextItem.id).padStart(2, "0");
+        const num = String(ITEM_ORDER.get(nextItem.id)).padStart(2, "0");
         const { primary } = getLocalizedTitle(nextItem);
         nextBadge.innerHTML = t.nextStep(num, primary);
       } else {
@@ -1964,7 +2245,7 @@
       if (state.searchQuery.trim() !== "") {
         const q = state.searchQuery.toLowerCase();
         const noteText = item.note ? `${item.note.pt} ${item.note.en} ${item.note.es}` : "";
-        const hay = `${item.id} ${item.en} ${item.pt} ${item.es} ${noteText}`.toLowerCase();
+        const hay = `${ITEM_ORDER.get(item.id)} ${item.en} ${item.pt} ${item.es} ${noteText}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1973,6 +2254,19 @@
     function renderRoadmap() {
       const container = document.getElementById("roadmapContainer");
       const emptyState = document.getElementById("emptyState");
+
+      // Spoiler-free mode shows one mission at a time and hides everything else
+      const spoilerOn = state.spoilerMode;
+      document.getElementById("statsPanel").classList.toggle("hidden", spoilerOn);
+      document.getElementById("filtersPanel").classList.toggle("hidden", spoilerOn);
+      container.classList.toggle("hidden", spoilerOn);
+      document.getElementById("spoilerContainer").classList.toggle("hidden", !spoilerOn);
+      if (spoilerOn) {
+        emptyState.classList.add("hidden");
+        renderSpoilerView();
+        return;
+      }
+
       container.innerHTML = "";
 
       let totalVisible = 0;
@@ -2024,7 +2318,7 @@
             ${visibleChItems.map(item => {
               const checked = state.completed.has(item.id);
               const isPonr = item.tags.includes("PONR");
-              const numStr = String(item.id).padStart(2, "0");
+              const numStr = String(ITEM_ORDER.get(item.id)).padStart(2, "0");
               const { primary, ref } = getLocalizedTitle(item);
               const noteText = item.note ? (item.note[state.lang] || item.note.en) : "";
 
@@ -2196,7 +2490,7 @@
           const data = JSON.parse(ev.target.result);
           const ids = Array.isArray(data) ? data : data.completedIds;
           if (!Array.isArray(ids)) throw new Error("Invalid format");
-          state.completed = new Set(ids.map(Number).filter(n => n >= 1 && n <= 119));
+          state.completed = new Set(ids.map(Number).filter(n => ITEM_ORDER.has(n)));
           saveProgress();
           updateStats();
           renderRoadmap();
@@ -2231,10 +2525,144 @@
     });
 
     // =========================================================================
+    // 6b. SPOILER-FREE MODE (ONE MISSION AT A TIME)
+    // =========================================================================
+    function loadViewMode() {
+      try {
+        state.spoilerMode = localStorage.getItem(STORAGE_MODE_KEY) === "1";
+      } catch (e) {}
+      if (state.spoilerMode) state.spoilerIndex = firstUncompletedIndex();
+    }
+
+    function saveViewMode() {
+      try {
+        localStorage.setItem(STORAGE_MODE_KEY, state.spoilerMode ? "1" : "0");
+      } catch (e) {}
+    }
+
+    function firstUncompletedIndex() {
+      const idx = ROADMAP_ITEMS.findIndex(i => !state.completed.has(i.id));
+      return idx === -1 ? 0 : idx;
+    }
+
+    function setSpoilerMode(on) {
+      state.spoilerMode = on;
+      if (on) state.spoilerIndex = firstUncompletedIndex();
+      saveViewMode();
+      applyTranslations();
+      updateStats();
+      renderRoadmap();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSpoilerView() {
+      const t = UI_STRINGS[state.lang];
+      const box = document.getElementById("spoilerContainer");
+      const total = ROADMAP_ITEMS.length;
+
+      if (state.completed.size >= total) {
+        box.innerHTML = `
+          <div class="glass-panel glass-panel-pink rounded-2xl p-8 text-center sm:p-12">
+            <p class="font-display text-2xl tracking-wide text-amber-300 sm:text-3xl">${t.spoilerAllDoneTitle}</p>
+            <p class="mt-2 text-sm text-purple-200/80">${t.spoilerAllDoneDesc}</p>
+            <button type="button" data-spoiler="exit" class="mt-6 rounded-xl bg-gradient-to-r from-pink-500 to-cyan-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition hover:opacity-90">${t.btnSpoilerExit}</button>
+          </div>`;
+        return;
+      }
+
+      state.spoilerIndex = Math.min(Math.max(state.spoilerIndex, 0), total - 1);
+      const item = ROADMAP_ITEMS[state.spoilerIndex];
+      const num = String(ITEM_ORDER.get(item.id)).padStart(2, "0");
+      const { primary, ref } = getLocalizedTitle(item);
+      const ch = CHAPTERS.find(c => c.id === item.ch);
+      const isDone = state.completed.has(item.id);
+      const pct = Math.round((state.completed.size / total) * 100);
+      const noteText = item.note ? (item.note[state.lang] || item.note.en) : "";
+      const disPrev = state.spoilerIndex === 0 ? "disabled opacity-40 cursor-not-allowed" : "";
+      const disNext = state.spoilerIndex >= total - 1 ? "disabled opacity-40 cursor-not-allowed" : "";
+
+      box.innerHTML = `
+        <div class="glass-panel rounded-2xl p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-hud text-xs font-bold uppercase tracking-widest text-pink-400">${t.spoilerStep(ITEM_ORDER.get(item.id), total)}</span>
+            <span class="font-hud text-xs font-semibold uppercase tracking-wider text-purple-200/70">${ch ? ch.pill[state.lang] : ""}</span>
+          </div>
+          <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-black/60 p-0.5 ring-1 ring-white/10">
+            <div class="vice-progress-fill h-full rounded-full" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            <span class="font-hud text-xs font-bold text-purple-400/80">#${num}</span>
+            <span class="item-title-primary text-lg font-bold text-white sm:text-2xl">${primary}</span>
+            ${ref ? `<span class="item-title-ref text-xs text-purple-200/65 sm:text-base">[${ref}]</span>` : ""}
+          </div>
+          <div class="mt-2 flex flex-wrap gap-1.5">${item.tags.map(renderTagBadge).join("")}</div>
+          ${noteText ? `<p class="item-note mt-4 text-sm leading-relaxed text-purple-100/80 sm:text-base">${noteText}</p>` : ""}
+
+          <div class="mt-7 flex flex-wrap items-center gap-2.5">
+            ${isDone
+              ? `<button type="button" data-spoiler="uncheck" class="rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20">${t.spoilerUncheck}</button>`
+              : `<button type="button" data-spoiler="complete" class="rounded-xl bg-gradient-to-r from-pink-500 to-cyan-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg shadow-pink-600/20 transition hover:opacity-90">${t.spoilerComplete}</button>`}
+            <button type="button" data-spoiler="prev" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-purple-100 transition hover:bg-white/10 ${disPrev}">${t.spoilerPrev}</button>
+            <button type="button" data-spoiler="next" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-purple-100 transition hover:bg-white/10 ${disNext}">${t.spoilerNext}</button>
+            <button type="button" data-spoiler="exit" class="rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20">${t.btnSpoilerExit}</button>
+          </div>
+          <p class="mt-4 text-xs text-purple-300/50">${t.spoilerHint}</p>
+        </div>`;
+    }
+
+    document.getElementById("btnSpoilerMode").addEventListener("click", () => {
+      setSpoilerMode(!state.spoilerMode);
+    });
+
+    document.getElementById("spoilerContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-spoiler]");
+      if (!btn || btn.disabled) return;
+      const total = ROADMAP_ITEMS.length;
+      const action = btn.dataset.spoiler;
+
+      if (action === "exit") {
+        setSpoilerMode(false);
+        return;
+      }
+
+      if (action === "complete") {
+        state.completed.add(ROADMAP_ITEMS[state.spoilerIndex].id);
+        saveProgress();
+        updateStats();
+        const later = ROADMAP_ITEMS.findIndex((it, idx) => idx > state.spoilerIndex && !state.completed.has(it.id));
+        const any = ROADMAP_ITEMS.findIndex(it => !state.completed.has(it.id));
+        state.spoilerIndex = later !== -1 ? later : (any !== -1 ? any : state.spoilerIndex);
+        renderRoadmap();
+        return;
+      }
+
+      if (action === "uncheck") {
+        state.completed.delete(ROADMAP_ITEMS[state.spoilerIndex].id);
+        saveProgress();
+        updateStats();
+        renderRoadmap();
+        return;
+      }
+
+      if (action === "prev") {
+        state.spoilerIndex = Math.max(0, state.spoilerIndex - 1);
+        renderRoadmap();
+        return;
+      }
+
+      if (action === "next") {
+        state.spoilerIndex = Math.min(total - 1, state.spoilerIndex + 1);
+        renderRoadmap();
+      }
+    });
+
+    // =========================================================================
     // 7. BOOTSTRAP
     // =========================================================================
     state.lang = detectInitialLanguage();
     loadProgress();
+    loadViewMode();
     applyTranslations();
     updateStats();
     renderRoadmap();
